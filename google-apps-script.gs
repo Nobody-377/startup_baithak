@@ -1,20 +1,3 @@
-/**
- * Startup Baithak — Private Google Sheet (Excel) + Private Screenshot Collector
- * -----------------------------------------------------------------------------
- * HOW TO SET UP (2 minutes, 100% Free & Private):
- * 1. Create a new Google Sheet in your Google Drive (keep Share = "Restricted / Only You").
- * 2. In that Sheet, go to: Extensions -> Apps Script.
- * 3. Delete any sample code and paste ALL of this file. Save (Ctrl+S).
- * 4. Click: Deploy -> New deployment -> Select type: "Web app".
- *    - Description: Startup Baithak Registration & Screenshot Sync
- *    - Execute as: "Me" (your Google account)
- *    - Who has access: "Anyone" (write-only via doPost; doGet NEVER returns sheet or Drive data!)
- * 5. Authorize Google Sheets + Google Drive permissions when prompted, and copy the Web App URL.
- *    (All screenshots are saved inside a private Drive folder owned ONLY by you.)
- * 6. Paste that URL into SHEET_WEBHOOK_URL in index.html.
- * 7. Anytime you want an Excel file: open your private Google Sheet -> File -> Download -> Microsoft Excel (.xlsx).
- */
-
 const SHEET_NAME = 'Registrations';
 const SCREENSHOT_FOLDER_NAME = 'Startup Baithak Payment Screenshots';
 const HEADERS = [
