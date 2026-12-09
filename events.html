@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events &amp; Featured Startups — Startup Baithak</title>
+    <!-- Tailwind CSS CDN & Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Rozha One -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Shared Styles & Animations -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-baithak-cream text-baithak-navy font-sans antialiased selection:bg-baithak-saffron selection:text-white">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-baithak-saffron z-50 w-0 transition-[width] duration-75 pointer-events-none"></div>
+
+    <!-- Custom Toast / Message Box -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <nav id="main-nav" class="sticky top-0 z-40 bg-baithak-cream/90 backdrop-blur-md border-b border-baithak-navy/10 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-11 h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 8H58C76.7777 8 92 23.2223 92 42C92 46.5 91.1 50.8 89.5 54.7C84.2 53.5 78.6 53 72.5 53H18V8Z" fill="#FF7722"/>
+                            <ellipse cx="56" cy="111" rx="34" ry="4.5" fill="#9CA3AF" opacity="0.6"/>
+                            <path d="M18 57H62C80.7777 57 96 72.2223 96 91C96 105.5 86.8 111 68 111H30L18 118V57Z" fill="#0B1D3A"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-xl font-extrabold tracking-tight text-baithak-navy">Startup</span>
+                        <span class="text-xl font-extrabold tracking-tight text-baithak-navy flex items-center">
+                            Bait<span class="text-baithak-saffron mx-0.5 inline-block transform -rotate-3">h</span>ak
+                        </span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8 font-medium text-sm text-baithak-navy/80">
+                    <a href="index.html" class="nav-link hover:text-baithak-saffron transition-colors">Home</a>
+                    <a href="events.html" class="nav-link is-active text-baithak-saffron font-bold transition-colors">Events &amp; Startups</a>
+                    <a href="register.html" class="nav-link hover:text-baithak-saffron transition-colors">Register &amp; Pay</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="register.html" class="btn-sheen hidden sm:inline-flex items-center gap-2 bg-baithak-saffron hover:bg-baithak-terracotta text-white font-semibold px-5 py-2.5 rounded-full shadow-md shadow-baithak-saffron/20 transition-all transform hover:-translate-y-0.5 text-sm">
+                        <span>Pitch Your Idea</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-baithak-navy hover:bg-baithak-navy/5" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-baithak-navy/10 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="index.html" class="block py-2 text-base font-semibold text-baithak-navy hover:text-baithak-saffron">Home</a>
+            <a href="events.html" class="block py-2 text-base font-bold text-baithak-saffron">Events &amp; Startups</a>
+            <a href="register.html" class="block w-full text-center bg-baithak-saffron text-white font-bold py-3 rounded-xl mt-2">Register &amp; Book Slot</a>
+        </div>
+    </nav>
+
+    <!-- Upcoming & Recent Events Section -->
+    <section id="events" class="py-14 sm:py-20 bg-baithak-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-baithak-saffron font-bold text-xs uppercase tracking-widest">Meetups &amp; Workshops</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-baithak-navy mt-2">Baithak Calendar</h1>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-white border border-baithak-navy/10 shadow-sm self-start">
+                    <button onclick="filterEvents('all')" id="tab-all" class="event-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-baithak-navy text-white transition-all">All Events</button>
+                    <button onclick="filterEvents('upcoming')" id="tab-upcoming" class="event-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-baithak-navy hover:bg-gray-100 transition-all">Upcoming</button>
+                    <button onclick="filterEvents('recent')" id="tab-recent" class="event-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-baithak-navy hover:bg-gray-100 transition-all">Recent Recap</button>
+                </div>
+            </div>
+
+            <!-- Events Grid -->
+            <div id="events-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Upcoming Event Card -->
+                <div style="--reveal-delay: 0ms" data-category="upcoming" class="event-card reveal card-lift group bg-white rounded-3xl overflow-hidden border border-baithak-navy/10 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="bg-baithak-navy p-6 text-white relative lg:min-h-[224px]">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold uppercase inline-flex items-center gap-1.5">
+                                    <span class="relative flex h-2 w-2">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                                    </span>
+                                    Upcoming • Registrations Open
+                                </span>
+                                <span class="text-xs font-semibold text-white/70">Edition #04</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold leading-snug">Startup Baithak: Pitch, Roast &amp; Fundraising Workshop</h3>
+                            <p class="text-xs text-white/80 mt-2 flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-baithak-saffron shrink-0 sparkle-twinkle"></i>
+                                Workshop Topic: "Zero-to-One Traction &amp; Angel Pitching"
+                            </p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
+                                    <span class="text-gray-500 block">Date &amp; Time</span>
+                                    <span class="font-bold text-baithak-navy mt-0.5 block">20 Dec 2026 • 4:00 PM</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
+                                    <span class="text-gray-500 block">Venue</span>
+                                    <span class="font-bold text-baithak-navy mt-0.5 block">Patna Innovation Hub</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                8 founders take the hot seat for live pitching &amp; brutal roasting, followed by a 60-minute tactical fundraising workshop and chai networking with local angel investors.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <a href="register.html?tier=pitcher" class="btn-sheen block w-full text-center py-3.5 rounded-2xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-bold text-sm transition-all">
+                            Register for Edition #04 <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Event 1 -->
+                <div style="--reveal-delay: 100ms" data-category="recent" class="event-card reveal card-lift group bg-white rounded-3xl overflow-hidden border border-baithak-navy/10 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="bg-baithak-navy p-6 text-white relative lg:min-h-[224px]">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold uppercase">Completed • Edition #03</span>
+                                <span class="text-xs font-semibold text-white/70">Nov 2026</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold leading-snug">D2C &amp; Bharat SaaS Special</h3>
+                            <p class="text-xs text-white/80 mt-2 flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-baithak-saffron shrink-0 sparkle-twinkle"></i>
+                                Workshop: Unit Economics &amp; CAC Mastery
+                            </p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
+                                    <span class="text-gray-500 block">Attendance</span>
+                                    <span class="font-bold text-baithak-navy mt-0.5 block">65 Attendees</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
+                                    <span class="text-gray-500 block">Live Pitches</span>
+                                    <span class="font-bold text-baithak-navy mt-0.5 block">9 Pitches</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                9 early-stage founders pitched consumer brands and SaaS tools. Two startups secured follow-up meetings with micro-VCs within 7 days of the Baithak.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="showToast('Highlights reel & pitch deck takeaways unlocked in our community newsletter!', 'info')" class="btn-sheen block w-full text-center py-3.5 rounded-2xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-bold text-sm transition-all">
+                            View Event Takeaways <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Event 2 -->
+                <div style="--reveal-delay: 200ms" data-category="recent" class="event-card reveal card-lift group bg-white rounded-3xl overflow-hidden border border-baithak-navy/10 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="bg-baithak-navy p-6 text-white relative lg:min-h-[224px]">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold uppercase">Completed • Edition #02</span>
+                                <span class="text-xs font-semibold text-white/70">Oct 2026</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold leading-snug">AgriTech &amp; Rural Innovation Chaupal</h3>
+                            <p class="text-xs text-white/80 mt-2 flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-baithak-saffron shrink-0 sparkle-twinkle"></i>
+                                Workshop: Building Distribution in Tier-2/3 India
+                            </p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
+                                    <span class="text-gray-500 block">Attendance</span>
+                                    <span class="font-bold text-baithak-navy mt-0.5 block">50 Attendees</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
+                                    <span class="text-gray-500 block">Live Pitches</span>
+                                    <span class="font-bold text-baithak-navy mt-0.5 block">7 Pitches</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Focused on grassroots supply-chain and agritech startups. Featured live mentorship on government grants and angel syndicate term sheets.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="showToast('Edition #02 Winner: KrishiMitra ColdChain (Featured below!)', 'info')" class="btn-sheen block w-full text-center py-3.5 rounded-2xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-bold text-sm transition-all">
+                            See Winning Startup <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Startups Spotlight (Hall of Fame) -->
+    <section id="featured" class="py-16 sm:py-24 bg-white border-t border-baithak-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-baithak-saffron font-bold text-xs uppercase tracking-widest">Baithak Ratnas (Hall of Fame)</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-baithak-navy mt-2">Featured Startups From Our Baithak</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl text-sm sm:text-base">
+                        The best startups from every Baithak earn a permanent spotlight here, social media amplification, and warm introductions to our investor circle.
+                    </p>
+                </div>
+                <a href="register.html?tier=pitcher" class="group text-sm font-bold text-baithak-saffron hover:underline flex items-center gap-1">
+                    <span>Want your startup featured here? Pitch next</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div style="--reveal-delay: 0ms" class="reveal card-lift hall-card group rounded-3xl bg-baithak-cream border border-baithak-navy/10 p-6 flex flex-col justify-between hover:shadow-xl hover:border-baithak-saffron/40">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-baithak-saffronLight text-baithak-saffron text-xs font-extrabold flex items-center gap-1">
+                                <i data-lucide="trophy" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12"></i> Best Pitch • Edition #03
+                            </span>
+                            <span class="text-xs font-bold text-baithak-saffron">Investor Intro Unlocked</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-baithak-navy">KrishiSetu Solar</h3>
+                        <p class="text-xs font-semibold text-gray-500 mt-0.5">AgriTech • Micro Cold-Storage</p>
+                        <p class="text-sm text-gray-700 mt-4 leading-relaxed">
+                            Building modular solar-powered cold storage pods for small vegetable farmers in Bihar &amp; UP to cut post-harvest spoilage by 40%.
+                        </p>
+                        <div class="mt-4 p-3 rounded-2xl bg-white border border-baithak-navy/5 border-l-4 border-l-transparent group-hover:border-l-baithak-saffron transition-all duration-300 text-xs">
+                            <span class="font-bold text-baithak-navy block">Baithak Impact:</span>
+                            <span class="text-gray-600">Refined B2B mandi rental pricing during Roast Tank &amp; connected with 2 clean-tech angels.</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-baithak-navy/10 flex items-center justify-between text-xs font-bold">
+                        <span class="text-baithak-navy">Founder: Aarav Sharma</span>
+                        <span class="text-emerald-600">Raising ₹45L Seed</span>
+                    </div>
+                </div>
+
+                <div style="--reveal-delay: 110ms" class="reveal card-lift hall-card group rounded-3xl bg-baithak-cream border border-baithak-navy/10 p-6 flex flex-col justify-between hover:shadow-xl hover:border-baithak-saffron/40">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-baithak-saffronLight text-baithak-saffron text-xs font-extrabold flex items-center gap-1">
+                                <i data-lucide="star" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12"></i> Audience Choice • #02
+                            </span>
+                            <span class="text-xs font-bold text-baithak-saffron">120K+ Reel Views</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-baithak-navy">MithilaCraft Direct</h3>
+                        <p class="text-xs font-semibold text-gray-500 mt-0.5">D2C Heritage • Handloom &amp; Art</p>
+                        <p class="text-sm text-gray-700 mt-4 leading-relaxed">
+                            Connecting 400+ rural Mithila artisans directly with global home-decor buyers with QR-verified artist stories.
+                        </p>
+                        <div class="mt-4 p-3 rounded-2xl bg-white border border-baithak-navy/5 border-l-4 border-l-transparent group-hover:border-l-baithak-saffron transition-all duration-300 text-xs">
+                            <span class="font-bold text-baithak-navy block">Baithak Impact:</span>
+                            <span class="text-gray-600">Featured pitch reel went viral, bringing 320+ organic orders in 10 days.</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-baithak-navy/10 flex items-center justify-between text-xs font-bold">
+                        <span class="text-baithak-navy">Founder: Priya Jha</span>
+                        <span class="text-emerald-600">₹3.2L MRR</span>
+                    </div>
+                </div>
+
+                <div style="--reveal-delay: 220ms" class="reveal card-lift hall-card group rounded-3xl bg-baithak-cream border border-baithak-navy/10 p-6 flex flex-col justify-between hover:shadow-xl hover:border-baithak-saffron/40">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-baithak-saffronLight text-baithak-saffron text-xs font-extrabold flex items-center gap-1">
+                                <i data-lucide="zap" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12"></i> Best Pivot • Edition #01
+                            </span>
+                            <span class="text-xs font-bold text-baithak-saffron">Grant Shortlisted</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-baithak-navy">DukaanKhata AI</h3>
+                        <p class="text-xs font-semibold text-gray-500 mt-0.5">FinTech • Voice Billing for Kiranas</p>
+                        <p class="text-sm text-gray-700 mt-4 leading-relaxed">
+                            Bhojpuri &amp; Hindi voice-first inventory and GST billing assistant built specifically for local kirana store owners.
+                        </p>
+                        <div class="mt-4 p-3 rounded-2xl bg-white border border-baithak-navy/5 border-l-4 border-l-transparent group-hover:border-l-baithak-saffron transition-all duration-300 text-xs">
+                            <span class="font-bold text-baithak-navy block">Baithak Impact:</span>
+                            <span class="text-gray-600">Pivoted from subscription to zero-fee fintech model after panel feedback.</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-baithak-navy/10 flex items-center justify-between text-xs font-bold">
+                        <span class="text-baithak-navy">Founder: Roshan Verma</span>
+                        <span class="text-emerald-600">1,800+ Active Stores</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-baithak-navyDark text-white pt-14 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-10 bg-white rounded-xl p-1.5 flex items-center justify-center">
+                            <svg viewBox="0 0 100 120" class="w-full h-full" fill="none">
+                                <path d="M18 8H58C76.7777 8 92 23.2223 92 42C92 46.5 91.1 50.8 89.5 54.7H18V8Z" fill="#FF7722"/>
+                                <path d="M18 57H62C80.7777 57 96 72.2223 96 91C96 105.5 86.8 111 68 111H30L18 118V57Z" fill="#0B1D3A"/>
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-extrabold tracking-tight">Startup <span class="text-baithak-saffron">Baithak</span></span>
+                    </div>
+                    <p class="text-sm text-white/70 max-w-md leading-relaxed">
+                        India's community-first startup pitch, roast, and mentorship chaupal. Helping ambitious builders solve real problems, raise capital, and get seen.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-baithak-saffron mb-4">Pages</h4>
+                    <ul class="space-y-2.5 text-sm text-white/75">
+                        <li><a href="index.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Home &amp; 5 Stages</a></li>
+                        <li><a href="events.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Events &amp; Featured Startups</a></li>
+                        <li><a href="register.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Register &amp; Pay</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-baithak-saffron mb-4">Connect</h4>
+                    <ul class="space-y-2.5 text-sm text-white/75">
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-baithak-saffron"></i> hello@startupbaithak.in</li>
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-baithak-saffron"></i> Bihar &amp; Pan-India Chapters</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-white/50">
+                © 2026 Startup Baithak. Built with Indian Entrepreneurial Spirit.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" class="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-full bg-baithak-navy text-white border border-white/15 shadow-lg flex items-center justify-center opacity-0 translate-y-4 pointer-events-none hover:bg-baithak-saffron hover:-translate-y-1 transition-all duration-300">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>

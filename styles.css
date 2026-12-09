@@ -1,0 +1,437 @@
+/* Custom Animations & Motion System (Flat Solid Colors — No Gradients) */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes blobDrift {
+    0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+        transform: translate(18px, -14px) scale(1.06);
+    }
+}
+
+@keyframes sheenSweep {
+    0% {
+        transform: translateX(-120%) skewX(-20deg);
+    }
+    100% {
+        transform: translateX(220%) skewX(-20deg);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInScale 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float {
+    animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-blob {
+    animation: blobDrift 9s ease-in-out infinite;
+}
+
+.animate-blob-delay {
+    animation: blobDrift 11s ease-in-out infinite reverse;
+}
+
+/* Hero entrance stagger */
+.hero-enter {
+    opacity: 0;
+    animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+/* Scroll-triggered reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Interactive card lift */
+.card-lift {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease, background-color 0.32s ease;
+}
+
+.card-lift:hover {
+    transform: translateY(-6px);
+}
+
+/* Primary CTA sheen sweep */
+.btn-sheen {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-sheen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+    animation: sheenSweep 0.75s ease forwards;
+}
+
+/* Animated nav link underline */
+.nav-link {
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #FF7722;
+    border-radius: 9999px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+@keyframes journeyBeam {
+    0% {
+        left: -18%;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+/* Animated Journey Track in #stages */
+.journey-beam {
+    position: absolute;
+    top: 0;
+    left: -18%;
+    width: 18%;
+    height: 100%;
+    background: #FF7722;
+    border-radius: 9999px;
+    box-shadow: 0 0 14px rgba(255, 119, 34, 0.8);
+    animation: journeyBeam 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Active Stage Spotlight */
+.stage-card {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, background-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.stage-card.is-active-stage {
+    transform: translateY(-6px);
+    border-color: rgba(255, 119, 34, 0.75);
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 14px 32px -10px rgba(255, 119, 34, 0.25);
+}
+
+.stage-card .stage-dot {
+    transition: transform 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.stage-card.is-active-stage .stage-dot {
+    background-color: #FF7722;
+    box-shadow: 0 0 0 4px rgba(255, 119, 34, 0.25), 0 0 12px rgba(255, 119, 34, 0.9);
+    transform: scale(1.2);
+}
+
+/* Kinetic Motion Graphics */
+@keyframes orbPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 18px 4px rgba(255, 119, 34, 0.75), 0 0 38px 8px rgba(255, 119, 34, 0.35);
+    }
+    50% {
+        transform: scale(1.16);
+        box-shadow: 0 0 26px 8px rgba(255, 119, 34, 0.95), 0 0 54px 14px rgba(255, 119, 34, 0.5);
+    }
+}
+
+@keyframes ringRipple {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.75;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+@keyframes kineticPhraseIn {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.92);
+        filter: blur(4px);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.02);
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+    }
+}
+
+@keyframes circleWipeReveal {
+    0% {
+        clip-path: circle(0% at 15% 50%);
+        transform: scale(0.96);
+    }
+    55% {
+        clip-path: circle(85% at 50% 50%);
+        transform: scale(1.01);
+    }
+    100% {
+        clip-path: circle(140% at 50% 50%);
+        transform: scale(1);
+    }
+}
+
+@keyframes dotBounceMorph {
+    0% {
+        transform: translateX(-28px) scale(0.4);
+        opacity: 0;
+    }
+    40% {
+        transform: translateX(4px) scale(1.35, 0.8);
+        opacity: 1;
+    }
+    65% {
+        transform: translateX(-2px) scale(0.9, 1.15);
+    }
+    100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes logoCirclePop {
+    0% {
+        transform: scale(0.85) rotate(-4deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.06) rotate(1deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.glow-orb {
+    background-color: #FF7722;
+    border: 2px solid #FFF2EA;
+    animation: orbPulse 2.2s ease-in-out infinite;
+}
+
+.orb-ripple {
+    animation: ringRipple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.kinetic-phrase-enter {
+    animation: kineticPhraseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.circle-wipe-active {
+    animation: circleWipeReveal 0.85s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.dot-morph-active {
+    animation: dotBounceMorph 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.hero-logo-pop {
+    animation: logoCirclePop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.stage-node {
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-node.is-active-node {
+    background-color: #FF7722;
+    border-color: #ffffff;
+    transform: scale(1.35);
+    box-shadow: 0 0 18px 4px rgba(255, 119, 34, 0.85), 0 0 36px 8px rgba(255, 119, 34, 0.4);
+}
+
+/* Concept Pillar Top Sweep Bar */
+.pillar-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #FF7722;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pillar-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Sparkle Twinkle on Event Cards */
+@keyframes sparkleTwinkle {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(1.22) rotate(14deg);
+        opacity: 1;
+    }
+}
+
+.sparkle-twinkle {
+    animation: sparkleTwinkle 2.6s ease-in-out infinite;
+}
+
+/* Featured Startup Hall-of-Fame Foil Glint */
+.hall-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.hall-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 32%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.38);
+    transform: rotate(15deg);
+    pointer-events: none;
+    transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hall-card:hover::after {
+    left: 135%;
+}
+
+/* Price Update Pop Animation */
+@keyframes pricePop {
+    0% {
+        transform: scale(0.84) translateY(4px);
+        opacity: 0.5;
+    }
+    60% {
+        transform: scale(1.1) translateY(-2px);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.price-pop {
+    animation: pricePop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modal Confetti Particles */
+@keyframes confettiBurst {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+.confetti-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    pointer-events: none;
+    animation: confettiBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .hero-enter, .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
