@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Startup Baithak — Where Indian Ideas Find Direction, Funding & Community</title>
+    <title>Startup Baithak — India's Builder-First Startup Chaupal</title>
     <!-- Tailwind CSS CDN & Config -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tailwind-config.js"></script>
@@ -14,7 +14,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Shared Styles & Animations -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body class="bg-baithak-cream text-baithak-navy font-sans antialiased selection:bg-baithak-saffron selection:text-white">
 
@@ -73,51 +73,8 @@
         </div>
     </nav>
 
-    <!-- Band 1 (Blue): Kinetic Brand & Manifesto Interlude (Past 2nd box -> 1st box) -->
-    <section id="kinetic-reel" class="bg-baithak-navyDark text-white py-12 sm:py-16 relative overflow-hidden border-y border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <!-- Left: Geometric Circle Wipe Wordmark -->
-                <div class="lg:col-span-5 flex flex-col items-center lg:items-start">
-                    <div id="wipe-stage" class="relative w-full max-w-sm rounded-3xl bg-white text-baithak-navy px-8 py-7 shadow-2xl overflow-hidden cursor-pointer select-none" onclick="replayKineticWipe()" title="Click to replay wipe animation">
-                        <div id="wipe-layer" class="circle-wipe-active flex items-center justify-center lg:justify-start gap-1">
-                            <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-baithak-navy">Baithak</span>
-                            <span id="wipe-dot" class="dot-morph-active inline-block w-3.5 h-3.5 rounded-full bg-baithak-saffron mt-3"></span>
-                        </div>
-                        <span class="block text-[11px] font-bold uppercase tracking-widest text-baithak-navy/50 mt-2 text-center lg:text-left">Raw • Unfiltered • Builder-First</span>
-                    </div>
-                </div>
-
-                <!-- Right: Glowing Constellation + Kinetic Manifesto Typography -->
-                <div class="lg:col-span-7 flex flex-col sm:flex-row items-center justify-between gap-8 bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-md">
-                    <div class="relative w-44 h-28 shrink-0 flex items-center justify-center">
-                        <span class="constellation-node absolute top-2 left-6 w-5 h-5 rounded-full border border-white/25 transition-all duration-500"></span>
-                        <span class="constellation-node absolute bottom-3 left-3 w-5 h-5 rounded-full border border-white/25 transition-all duration-500"></span>
-                        <span class="constellation-node absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border border-white/25 transition-all duration-500"></span>
-                        <span class="constellation-node absolute top-3 right-5 w-5 h-5 rounded-full border border-white/25 transition-all duration-500"></span>
-                        <span class="constellation-node absolute bottom-2 right-7 w-5 h-5 rounded-full border border-white/25 transition-all duration-500"></span>
-
-                        <div id="constellation-orb" class="absolute w-7 h-7 rounded-full glow-orb transition-all duration-700 ease-out" style="top: 4px; left: 20px;">
-                            <span class="orb-ripple absolute inset-0 rounded-full bg-baithak-saffron/60"></span>
-                        </div>
-                    </div>
-
-                    <div class="text-center sm:text-left flex-1 min-h-[76px] flex flex-col justify-center">
-                        <span class="text-[11px] font-bold uppercase tracking-widest text-baithak-saffron mb-1">The Baithak Mindset</span>
-                        <h3 id="reel-manifesto-text" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight kinetic-phrase-enter">
-                            Don't be perfect.
-                        </h3>
-                        <p id="reel-manifesto-sub" class="text-xs sm:text-sm text-white/65 mt-1.5">
-                            Bring your messy early deck. Leave with clarity.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Band 2 (Beige): Hero Section (Past 1st box -> 2nd box) -->
-    <header class="relative overflow-hidden bg-baithak-cream pt-10 pb-20 lg:pt-16 lg:pb-28">
+    <!-- Band 1 (Beige): Hero Section -->
+    <header class="relative overflow-hidden bg-baithak-cream pt-12 pb-20 lg:pt-20 lg:pb-28">
         <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-baithak-saffron/10 blur-3xl pointer-events-none animate-blob"></div>
         <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-96 h-96 rounded-full bg-baithak-navy/5 blur-3xl pointer-events-none animate-blob-delay"></div>
 
@@ -127,7 +84,7 @@
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div style="--delay: 50ms" class="hero-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-baithak-saffronLight border border-baithak-saffron/30 text-baithak-saffron font-semibold text-xs sm:text-sm">
                         <span class="w-2 h-2 rounded-full bg-baithak-saffron animate-ping"></span>
-                        <span>India's Rawest Startup Pitch &amp; Roast Show + Live Workshop</span>
+                        <span>India’s Builder-First Startup Chaupal • Live Problem-Solving</span>
                     </div>
 
                     <h1 style="--delay: 150ms" class="hero-enter text-4xl sm:text-5xl lg:text-6xl font-extrabold text-baithak-navy tracking-tight leading-[1.12]">
@@ -136,13 +93,13 @@
                     </h1>
 
                     <p style="--delay: 250ms" class="hero-enter text-base sm:text-lg text-baithak-navy/75 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Inspired by the timeless Indian tradition of <strong class="text-baithak-navy">Baithak</strong>—where candid conversations spark real solutions. Part <span class="underline decoration-baithak-saffron decoration-2 font-semibold">Shark Tank</span>, part <span class="underline decoration-baithak-saffron decoration-2 font-semibold">Roast Tank</span>, and 100% dedicated to solving your startup roadblocks, unlocking investor networks, and amplifying your brand.
+                        Inspired by the timeless Indian tradition of <strong class="text-baithak-navy">Baithak</strong>—where candid conversations spark real breakthroughs. We sit down, listen closely to what you are building, and work together to solve your toughest startup roadblocks, refine your execution, and amplify your brand.
                     </p>
 
                     <div style="--delay: 350ms" class="hero-enter flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                         <a href="register.html" class="btn-sheen w-full sm:w-auto px-8 py-4 rounded-2xl bg-baithak-navy hover:bg-baithak-navyLight text-white font-bold text-base shadow-xl shadow-baithak-navy/20 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2 group">
                             <span>Apply to Pitch / Attend</span>
-                            <i data-lucide="mic" class="w-5 h-5 text-baithak-saffron transition-transform group-hover:scale-110"></i>
+                            <i data-lucide="armchair" class="w-5 h-5 text-baithak-saffron transition-transform group-hover:scale-110"></i>
                         </a>
                         <a href="events.html" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-baithak-saffronLight text-baithak-navy border border-baithak-navy/15 font-bold text-base transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
                             <i data-lucide="calendar" class="w-5 h-5 text-baithak-saffron"></i>
@@ -154,83 +111,261 @@
                     <div style="--delay: 450ms" class="hero-enter grid grid-cols-3 gap-4 pt-6 border-t border-baithak-navy/10 max-w-lg mx-auto lg:mx-0">
                         <div>
                             <p class="text-2xl sm:text-3xl font-extrabold text-baithak-navy count-up" data-target="45" data-suffix="+">45+</p>
-                            <p class="text-xs sm:text-sm text-baithak-navy/60 font-medium">Startups Roasted &amp; Mentored</p>
+                            <p class="text-xs sm:text-sm text-baithak-navy/60 font-medium">Startups Mentored &amp; Unblocked</p>
                         </div>
                         <div>
                             <p class="text-2xl sm:text-3xl font-extrabold text-baithak-saffron count-up" data-target="18" data-suffix="+">18+</p>
-                            <p class="text-xs sm:text-sm text-baithak-navy/60 font-medium">Angel &amp; VC Connections</p>
+                            <p class="text-xs sm:text-sm text-baithak-navy/60 font-medium">Ecosystem Mentors &amp; Builders</p>
                         </div>
                         <div>
                             <p class="text-2xl sm:text-3xl font-extrabold text-baithak-navy count-up" data-target="100" data-suffix="%">100%</p>
-                            <p class="text-xs sm:text-sm text-baithak-navy/60 font-medium">Zero-Fluff Feedback</p>
+                            <p class="text-xs sm:text-sm text-baithak-navy/60 font-medium">Practical, Zero-Fluff Execution</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Visual Card (Brand & Show Showcase) -->
-                <div style="--delay: 250ms" class="hero-enter lg:col-span-5">
-                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-baithak-navy/10 animate-float">
-                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
-                            <div class="flex items-center gap-2">
-                                <span class="px-3 py-1 rounded-full bg-baithak-navy text-white text-xs font-bold uppercase tracking-wider">Next Live Show</span>
-                                <span class="text-xs font-semibold text-baithak-saffron">Limited Seats</span>
-                            </div>
-                            <span class="text-xs font-bold text-gray-400">EPISODE #04</span>
-                        </div>
-
-                        <div class="bg-baithak-cream rounded-2xl p-6 mb-6 border border-baithak-saffron/20 flex flex-col items-center text-center">
-                            <svg viewBox="0 0 180 140" class="w-36 h-28 mb-2 hero-logo-pop" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M58 10H94C110.569 10 124 23.4315 124 40C124 44 123.2 47.8 121.8 51.2H58V10Z" fill="#FF7722"/>
-                                <ellipse cx="92" cy="102" rx="30" ry="4" fill="#9CA3AF" opacity="0.5"/>
-                                <path d="M58 55H98C114.569 55 128 68.4315 128 85C128 98 119.5 102 103 102H69L58 109V55Z" fill="#0B1D3A"/>
-                                <path d="M84 114L86 126H96" stroke="#FF7722" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M85 126L83 136M96 126L98 136" stroke="#FF7722" stroke-width="3.5" stroke-linecap="round"/>
-                            </svg>
-                            <h3 class="text-xl font-extrabold text-baithak-navy">The Chaupal of Founders</h3>
-                            <p class="text-xs text-baithak-navy/70 mt-1">Pitching • Brutal Honesty • Fundraising • Growth Workshop</p>
-
-                            <div class="mt-4 w-full bg-baithak-navyDark rounded-xl px-4 py-3 flex items-center justify-between gap-3 relative overflow-hidden">
-                                <div class="flex items-center gap-2">
-                                    <span class="relative flex h-3.5 w-3.5 items-center justify-center">
-                                        <span class="orb-ripple absolute inline-flex h-full w-full rounded-full bg-baithak-saffron"></span>
-                                        <span class="glow-orb relative inline-flex rounded-full h-3 w-3"></span>
+                <!-- Right Visual Column: Animated Live Show Ticket -->
+                <div style="--delay: 250ms" class="hero-enter lg:col-span-5 flex flex-col items-center">
+                    <div id="hero-ticket" class="ticket-float relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-baithak-navy/10 overflow-visible cursor-pointer">
+                        <div class="grid grid-cols-12 items-stretch">
+                            <!-- Left Main Ticket Stub -->
+                            <div class="col-span-7 sm:col-span-8 p-5 sm:p-6 flex flex-col justify-between">
+                                <div>
+                                    <span class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.18em] text-baithak-saffron">
+                                        ADMIT ONE • LIVE SHOW
                                     </span>
-                                    <span class="w-2.5 h-2.5 rounded-full border border-white/25"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full border border-white/25"></span>
+                                    <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-baithak-navy mt-1.5 leading-none">
+                                        PATNA
+                                    </h3>
+                                    <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-baithak-cream border border-baithak-navy/10 text-[10px] font-bold text-baithak-navy/80">
+                                        Startup Baithak • Episode #04
+                                    </span>
                                 </div>
-                                <span id="hero-kinetic-word" class="text-xs sm:text-sm font-extrabold text-white tracking-tight kinetic-phrase-enter">Don't pitch safe.</span>
+
+                                <div class="mt-5 pt-3 border-t border-baithak-navy/10">
+                                    <p class="text-xs sm:text-sm font-bold text-baithak-navy">Sun, 20 Dec • 4:00 PM</p>
+                                    <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">Patna Innovation Hub</p>
+                                </div>
+                            </div>
+
+                            <!-- Right Perforated Tear Stub with Notches, Price, CTA & Barcode -->
+                            <div class="col-span-5 sm:col-span-4 relative border-l-2 border-dashed border-baithak-navy/20 p-4 sm:p-5 flex flex-col items-center justify-between text-center bg-baithak-cream/35 rounded-r-2xl">
+                                <!-- Top & Bottom Semicircular Ticket Cutout Notches -->
+                                <span aria-hidden="true" class="absolute -top-3 -left-3.5 w-6 h-6 rounded-full bg-baithak-cream border-b border-baithak-navy/10"></span>
+                                <span aria-hidden="true" class="absolute -bottom-3 -left-3.5 w-6 h-6 rounded-full bg-baithak-cream border-t border-baithak-navy/10"></span>
+
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-400">From</span>
+                                    <span class="block text-2xl sm:text-3xl font-extrabold text-baithak-navy tracking-tight">₹199</span>
+                                </div>
+
+                                <a href="register.html" class="btn-sheen my-3 w-full inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-lg bg-baithak-saffron hover:bg-baithak-terracotta text-white font-extrabold text-[11px] sm:text-xs uppercase tracking-wider shadow-md transition-colors">
+                                    <span>BOOK</span>
+                                    <span aria-hidden="true">→</span>
+                                </a>
+
+                                <!-- Crisp SVG Barcode -->
+                                <svg viewBox="0 0 110 26" class="w-full max-w-[92px] h-6 text-baithak-navy" fill="currentColor" aria-hidden="true">
+                                    <rect x="0" y="0" width="3" height="26"/>
+                                    <rect x="5" y="0" width="2" height="26"/>
+                                    <rect x="10" y="0" width="5" height="26"/>
+                                    <rect x="18" y="0" width="2" height="26"/>
+                                    <rect x="22" y="0" width="4" height="26"/>
+                                    <rect x="29" y="0" width="2" height="26"/>
+                                    <rect x="33" y="0" width="6" height="26"/>
+                                    <rect x="42" y="0" width="2" height="26"/>
+                                    <rect x="46" y="0" width="3" height="26"/>
+                                    <rect x="52" y="0" width="5" height="26"/>
+                                    <rect x="60" y="0" width="2" height="26"/>
+                                    <rect x="65" y="0" width="4" height="26"/>
+                                    <rect x="72" y="0" width="2" height="26"/>
+                                    <rect x="77" y="0" width="6" height="26"/>
+                                    <rect x="86" y="0" width="3" height="26"/>
+                                    <rect x="92" y="0" width="2" height="26"/>
+                                    <rect x="97" y="0" width="5" height="26"/>
+                                    <rect x="105" y="0" width="4" height="26"/>
+                                </svg>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="space-y-3 mb-6">
-                            <div class="flex items-start gap-3">
-                                <div class="w-8 h-8 rounded-xl bg-baithak-saffronLight text-baithak-saffron flex items-center justify-center shrink-0 mt-0.5">
-                                    <i data-lucide="flame" class="w-4 h-4"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-sm font-bold text-baithak-navy">Shark Tank Meets Roast Tank</h4>
-                                    <p class="text-xs text-gray-600">We tear apart weak assumptions with humor &amp; rebuild stronger business models.</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div class="w-8 h-8 rounded-xl bg-baithak-navy/10 text-baithak-navy flex items-center justify-center shrink-0 mt-0.5">
-                                    <i data-lucide="indian-rupee" class="w-4 h-4"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-sm font-bold text-baithak-navy">Direct Investor Warm Intros</h4>
-                                    <p class="text-xs text-gray-600">Top pitches get introduced directly to our curated angel &amp; micro-VC network.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <a href="register.html" class="btn-sheen block w-full text-center py-3.5 rounded-xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-bold text-sm transition-colors">
-                            Book Your Pitch Seat Now →
-                        </a>
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-baithak-navy/70 font-semibold">
+                        <span class="px-3 py-1 rounded-full bg-white border border-baithak-navy/10">Founder Pitch: <strong class="text-baithak-saffron">₹499</strong></span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-baithak-navy/10">Audience &amp; Workshop: <strong class="text-baithak-navy">₹199</strong></span>
                     </div>
                 </div>
             </div>
         </div>
     </header>
+
+    <!-- Horizontal Kinetic Marquee Strip -->
+    <div class="marquee-wrapper bg-baithak-navy text-white border-y border-white/15 py-4">
+        <div class="marquee-track">
+            <div class="shrink-0 flex items-center gap-8 px-4 text-sm sm:text-base font-extrabold uppercase tracking-[0.14em] whitespace-nowrap">
+                <span>Pull Up A Chair</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Deep Listening</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Live Samadhan</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>For Founders</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Skill Karyashala</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Get Featured</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Pull Up A Chair</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Deep Listening</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Live Samadhan</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>For Founders</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Skill Karyashala</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+                <span>Get Featured</span>
+                <span class="text-baithak-saffron text-lg leading-none" aria-hidden="true">✦</span>
+            </div>
+            <div class="shrink-0 flex items-center gap-8 px-4 text-sm sm:text-base font-extrabold uppercase tracking-[0.14em] whitespace-nowrap" aria-hidden="true">
+                <span>Pull Up A Chair</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Deep Listening</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Live Samadhan</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>For Founders</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Skill Karyashala</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Get Featured</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Pull Up A Chair</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Deep Listening</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Live Samadhan</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>For Founders</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Skill Karyashala</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+                <span>Get Featured</span>
+                <span class="text-baithak-saffron text-lg leading-none">✦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Band 2 (White Primary): Next Show Event Showcase (Poster + Patna Info + Countdown) -->
+    <section id="next-show" class="bg-white text-baithak-navy py-16 sm:py-24 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <!-- Left Framed Show Poster -->
+                <div style="--reveal-delay: 0ms" class="reveal lg:col-span-5">
+                    <div class="card-lift bg-white border border-baithak-navy/15 rounded-2xl p-2.5 shadow-2xl max-w-sm mx-auto w-full">
+                        <div class="bg-baithak-saffron rounded-xl p-6 text-white relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+                            <!-- Top Poster Header Tags -->
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="bg-white text-baithak-navy font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md">
+                                    Startup Baithak
+                                </span>
+                                <span class="bg-baithak-navyDark text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md">
+                                    Episode #04
+                                </span>
+                            </div>
+
+                            <!-- Center Poster Display Typography & Chair Emblem -->
+                            <div class="my-6 text-center">
+                                <p class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-baithak-navyDark mb-2">
+                                    Founder Showcase &amp; Samadhan
+                                </p>
+                                <h3 class="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-[0.94] text-white">
+                                    Startup<br/>Baithak
+                                </h3>
+                                <div class="w-20 h-20 mx-auto mt-5 rounded-2xl bg-white p-3 shadow-md flex items-center justify-center">
+                                    <svg viewBox="0 0 180 140" class="w-full h-full hero-logo-pop" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M58 10H94C110.569 10 124 23.4315 124 40C124 44 123.2 47.8 121.8 51.2H58V10Z" fill="#FF7722"/>
+                                        <path d="M58 55H98C114.569 55 128 68.4315 128 85C128 98 119.5 102 103 102H69L58 109V55Z" fill="#0B1D3A"/>
+                                        <path d="M84 114L86 126H96" stroke="#FF7722" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M85 126L83 136M96 126L98 136" stroke="#FF7722" stroke-width="5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Poster Info Strip -->
+                            <div class="bg-baithak-navyDark rounded-xl p-4 flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-lg font-extrabold leading-none text-baithak-saffron">20 DEC</p>
+                                    <p class="text-[11px] font-bold text-white/80 mt-1">4:00 PM ONWARDS</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs font-extrabold uppercase tracking-wide text-white">Patna Innovation Hub</p>
+                                    <p class="text-[11px] text-white/65 mt-0.5">The Chaupal of Founders</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Event Details Table & CTA -->
+                <div style="--reveal-delay: 120ms" class="reveal lg:col-span-7">
+                    <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em]">
+                        <span class="w-6 h-px bg-baithak-navy/25"></span>
+                        <span class="text-baithak-navy/60">Next Show</span>
+                        <span class="inline-flex items-center gap-1.5 text-baithak-saffron">
+                            <span class="w-2 h-2 rounded-full bg-baithak-saffron animate-pulse"></span>
+                            Tickets On Sale
+                        </span>
+                    </div>
+
+                    <h2 class="text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-baithak-navy mt-3 mb-7">
+                        Patna
+                    </h2>
+
+                    <div class="divide-y divide-baithak-navy/10 border-y border-baithak-navy/10 text-sm">
+                        <div class="py-3.5 flex items-center justify-between gap-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-baithak-navy/50">Date</span>
+                            <span class="font-bold text-baithak-navy text-right">Sun, 20 Dec 2026</span>
+                        </div>
+                        <div class="py-3.5 flex items-center justify-between gap-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-baithak-navy/50">Session</span>
+                            <span class="font-bold text-baithak-navy text-right">4:00 PM • Showcase, Samadhan &amp; Workshop</span>
+                        </div>
+                        <div class="py-3.5 flex items-center justify-between gap-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-baithak-navy/50">Venue</span>
+                            <span class="font-bold text-baithak-navy text-right">Patna Innovation Hub</span>
+                        </div>
+                        <div class="py-3.5 flex items-center justify-between gap-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-baithak-navy/50">Passes</span>
+                            <span class="font-bold text-baithak-navy text-right">From ₹199 (Audience) • ₹499 (Pitcher)</span>
+                        </div>
+                        <div class="py-3.5 flex items-center justify-between gap-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-baithak-navy/50">Begins In</span>
+                            <div class="flex items-center gap-2 font-mono font-extrabold text-xs sm:text-sm">
+                                <span class="bg-baithak-cream border border-baithak-navy/10 text-baithak-navy px-2.5 py-1 rounded-md"><span id="cd-days">14</span>D</span>
+                                <span class="bg-baithak-cream border border-baithak-navy/10 text-baithak-navy px-2.5 py-1 rounded-md"><span id="cd-hours">08</span>H</span>
+                                <span class="bg-baithak-cream border border-baithak-navy/10 text-baithak-navy px-2.5 py-1 rounded-md"><span id="cd-mins">45</span>M</span>
+                                <span class="bg-baithak-saffron text-white px-2.5 py-1 rounded-md"><span id="cd-secs">00</span>S</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <a href="register.html" class="btn-sheen inline-flex items-center gap-3 bg-baithak-navy hover:bg-baithak-saffron text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-8 py-4 rounded-xl shadow-lg transition-all">
+                            <span>Buy Tickets</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <p class="text-xs text-baithak-navy/60 mt-4">
+                            Also coming: <strong class="text-baithak-navy">Darbhanga • Muzaffarpur.</strong> Dates soon.
+                            <a href="https://chat.whatsapp.com/startupbaithak" target="_blank" rel="noopener noreferrer" class="text-baithak-saffron hover:underline font-semibold ml-1">
+                                Hear first on WhatsApp →
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Band 3 (Blue): How The Different Stages Work -->
     <section id="stages" class="py-16 sm:py-24 bg-baithak-navyDark text-white relative overflow-hidden">
@@ -242,7 +377,7 @@
                 <span class="text-baithak-saffron font-bold text-xs uppercase tracking-widest">The Founder Journey</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">5 Stages of Startup Baithak</h2>
                 <p class="text-white/70 mt-3 text-base">
-                    From submitting your raw idea to getting roasted, refined, funded, and featured—here is how your startup progresses through our ecosystem.
+                    From sharing what you're building to getting heard, unblocked, refined, and featured—here is how your startup grows inside our ecosystem.
                 </p>
             </div>
 
@@ -266,7 +401,7 @@
                         </div>
                         <h3 class="text-lg font-bold mb-2">Arzi (Application)</h3>
                         <p class="text-xs text-white/75 leading-relaxed">
-                            Submit your startup idea, current bottleneck, and pitch slot registration online. Our team curates 8–10 high-potential founders per Baithak.
+                            Submit what you are building, your current roadblocks, and your session preference online. Our team curates 8–10 dedicated founders per Baithak so everyone gets meaningful time.
                         </p>
                     </div>
 
@@ -275,9 +410,9 @@
                             <span class="inline-block px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold transition-transform duration-300 group-hover:scale-105">Stage 02</span>
                             <span class="stage-dot w-2.5 h-2.5 rounded-full bg-white/20"></span>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">The Hot Seat Pitch</h3>
+                        <h3 class="text-lg font-bold mb-2">The Baithak Showcase</h3>
                         <p class="text-xs text-white/75 leading-relaxed">
-                            Take the Baithak chair! You get 5 uninterrupted minutes to pitch what you're building, your traction, and your biggest challenge.
+                            Take the Baithak chair for 5 uninterrupted minutes to share your vision, what you've built so far, and the exact challenges holding you back.
                         </p>
                     </div>
 
@@ -286,9 +421,9 @@
                             <span class="inline-block px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold transition-transform duration-300 group-hover:scale-105">Stage 03</span>
                             <span class="stage-dot w-2.5 h-2.5 rounded-full bg-white/20"></span>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Roast &amp; Samadhan</h3>
+                        <h3 class="text-lg font-bold mb-2">Deep Dive &amp; Samadhan</h3>
                         <p class="text-xs text-white/75 leading-relaxed">
-                            10 minutes of witty Roast Tank cross-questioning followed by <em>Samadhan</em>—real-time problem-solving by mentors &amp; peers.
+                            10 minutes of focused, constructive questioning followed by <em>Samadhan</em>—collaborative, real-time problem-solving with mentors and fellow builders.
                         </p>
                     </div>
 
@@ -299,7 +434,7 @@
                         </div>
                         <h3 class="text-lg font-bold mb-2">Skill Karyashala</h3>
                         <p class="text-xs text-white/75 leading-relaxed">
-                            All pitchers &amp; audience members join an intensive hands-on workshop (e.g., Fundraising Decks, Zero-Budget Growth, or Legal Setup).
+                            All founders and attendees join a hands-on tactical workshop covering real-world execution (e.g., Customer Acquisition, Zero-Budget Growth, or Product Strategy).
                         </p>
                     </div>
 
@@ -308,9 +443,9 @@
                             <span class="inline-block px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold transition-transform duration-300 group-hover:scale-105">Stage 05</span>
                             <span class="stage-dot w-2.5 h-2.5 rounded-full bg-white/20"></span>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Nivesh &amp; Spotlight</h3>
+                        <h3 class="text-lg font-bold mb-2">Pehchan &amp; Spotlight</h3>
                         <p class="text-xs text-white/75 leading-relaxed">
-                            Top startups are featured on our Hall of Fame, promoted via video clips, and directly introduced to our investor network for funding!
+                            Standout startups are featured on our Hall of Fame, highlighted through dedicated video stories, and connected to the right ecosystem enablers to scale.
                         </p>
                     </div>
                 </div>
@@ -333,11 +468,11 @@
                 <div style="--reveal-delay: 0ms" class="reveal card-lift pillar-card p-6 rounded-3xl bg-white border border-baithak-navy/10 hover:border-baithak-saffron shadow-sm hover:shadow-lg group">
                     <span class="absolute top-5 right-6 text-2xl font-extrabold text-baithak-navy/10 group-hover:text-baithak-saffron/30 group-hover:-translate-y-1 transition-all duration-300 select-none">01</span>
                     <div class="w-12 h-12 rounded-2xl bg-baithak-saffron text-white flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
-                        <i data-lucide="message-square-warning" class="w-6 h-6"></i>
+                        <i data-lucide="message-square" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-baithak-navy mb-2">Candid Roast &amp; Reality Check</h3>
+                    <h3 class="text-lg font-extrabold text-baithak-navy mb-2">Deep Listening &amp; Clarity</h3>
                     <p class="text-sm text-gray-600 leading-relaxed">
-                        Like Roast Tank, we playfully expose blind spots in your unit economics, pitch deck, and GTM before real investors reject you.
+                        Before offering advice, we listen. Share your product, customers, and vision openly so we can help you spot blind spots and sharpen your core strategy.
                     </p>
                 </div>
 
@@ -346,20 +481,20 @@
                     <div class="w-12 h-12 rounded-2xl bg-baithak-navy text-white flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                         <i data-lucide="wrench" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-baithak-navy mb-2">Live Problem Solving</h3>
+                    <h3 class="text-lg font-extrabold text-baithak-navy mb-2">Live Samadhan (Problem Solving)</h3>
                     <p class="text-sm text-gray-600 leading-relaxed">
-                        Stuck on customer acquisition, tech, or hiring? Our panel and fellow founders brainstorm actionable fixes right on stage.
+                        Stuck on customer acquisition, product-market fit, or operations? Our panel and fellow founders brainstorm practical, actionable fixes right in the room.
                     </p>
                 </div>
 
                 <div style="--reveal-delay: 180ms" class="reveal card-lift pillar-card p-6 rounded-3xl bg-white border border-baithak-navy/10 hover:border-baithak-saffron shadow-sm hover:shadow-lg group">
                     <span class="absolute top-5 right-6 text-2xl font-extrabold text-baithak-navy/10 group-hover:text-baithak-saffron/30 group-hover:-translate-y-1 transition-all duration-300 select-none">03</span>
                     <div class="w-12 h-12 rounded-2xl bg-baithak-saffron text-white flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
-                        <i data-lucide="handshake" class="w-6 h-6"></i>
+                        <i data-lucide="lightbulb" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-baithak-navy mb-2">Fundraising &amp; Investor Access</h3>
+                    <h3 class="text-lg font-extrabold text-baithak-navy mb-2">Tactical Growth Workshops</h3>
                     <p class="text-sm text-gray-600 leading-relaxed">
-                        Fundraising shouldn't be a black box. We connect vetted Baithak startups directly with active angel investors and syndicates.
+                        Every session includes a hands-on <em>Karyashala</em> led by experienced operators—giving you step-by-step frameworks you can apply to your business the very next day.
                     </p>
                 </div>
 
@@ -368,9 +503,9 @@
                     <div class="w-12 h-12 rounded-2xl bg-baithak-navy text-white flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                         <i data-lucide="megaphone" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-baithak-navy mb-2">Media Visibility &amp; Workshop</h3>
+                    <h3 class="text-lg font-extrabold text-baithak-navy mb-2">Founder Brotherhood &amp; Spotlight</h3>
                     <p class="text-sm text-gray-600 leading-relaxed">
-                        Every session includes a deep-dive tactical workshop plus social media reels &amp; featured spotlights to get your startup noticed.
+                        Build lasting relationships with peers who understand the grind, plus get featured in our community reels and spotlights so the right customers and partners find you.
                     </p>
                 </div>
             </div>
@@ -390,9 +525,9 @@
     <!-- Footer -->
     <footer class="bg-baithak-navyDark text-white pt-14 pb-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
-                <div class="md:col-span-2 space-y-4">
-                    <div class="flex items-center gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+                <div class="md:col-span-5 space-y-4">
+                    <a href="index.html" class="inline-flex items-center gap-3">
                         <div class="w-9 h-10 bg-white rounded-xl p-1.5 flex items-center justify-center">
                             <svg viewBox="0 0 100 120" class="w-full h-full" fill="none">
                                 <path d="M18 8H58C76.7777 8 92 23.2223 92 42C92 46.5 91.1 50.8 89.5 54.7H18V8Z" fill="#FF7722"/>
@@ -400,31 +535,48 @@
                             </svg>
                         </div>
                         <span class="text-2xl font-extrabold tracking-tight">Startup <span class="text-baithak-saffron">Baithak</span></span>
-                    </div>
+                    </a>
                     <p class="text-sm text-white/70 max-w-md leading-relaxed">
-                        India's community-first startup pitch, roast, and mentorship chaupal. Helping ambitious builders solve real problems, raise capital, and get seen.
+                        India’s community-first startup chaupal—listening to builders, solving real problems together, and helping early-stage founders grow.
                     </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="https://www.youtube.com/@StartupBaithak" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-[#FF0000] text-white px-3.5 py-2 rounded-xl transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                            <span>YouTube Channel</span>
+                        </a>
+                        <a href="https://chat.whatsapp.com/startupbaithak" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-[#25D366] hover:text-baithak-navyDark text-white px-3.5 py-2 rounded-xl transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WhatsApp Community</span>
+                        </a>
+                    </div>
                 </div>
 
-                <div>
-                    <h4 class="font-bold text-sm uppercase tracking-wider text-baithak-saffron mb-4">Pages</h4>
+                <div class="md:col-span-3">
+                    <h4 class="font-bold text-xs uppercase tracking-widest text-white/50 mb-4">Pages</h4>
                     <ul class="space-y-2.5 text-sm text-white/75">
-                        <li><a href="index.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Home &amp; 5 Stages</a></li>
-                        <li><a href="events.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Events &amp; Featured Startups</a></li>
-                        <li><a href="register.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Register &amp; Pay</a></li>
+                        <li><a href="index.html#stages" class="inline-flex items-center gap-1.5 hover:text-baithak-saffron hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Home &amp; 5 Stages</a></li>
+                        <li><a href="events.html#featured" class="inline-flex items-center gap-1.5 hover:text-baithak-saffron hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Startups, Mentors &amp; Partners</a></li>
+                        <li><a href="index.html#concept" class="inline-flex items-center gap-1.5 hover:text-baithak-saffron hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Why Baithak</a></li>
+                        <li><a href="register.html" class="inline-flex items-center gap-1.5 hover:text-baithak-saffron hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Register &amp; Book Seat</a></li>
                     </ul>
                 </div>
 
-                <div>
-                    <h4 class="font-bold text-sm uppercase tracking-wider text-baithak-saffron mb-4">Connect</h4>
+                <div class="md:col-span-4">
+                    <h4 class="font-bold text-xs uppercase tracking-widest text-white/50 mb-4">Connect &amp; Community</h4>
                     <ul class="space-y-2.5 text-sm text-white/75">
-                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-baithak-saffron"></i> hello@startupbaithak.in</li>
-                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-baithak-saffron"></i> Bihar &amp; Pan-India Chapters</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-baithak-saffron shrink-0"></i><a href="mailto:hello@startupbaithak.in" class="hover:text-white transition-colors">hello@startupbaithak.in</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="youtube" class="w-4 h-4 text-[#FF4D4D] shrink-0"></i><a href="https://www.youtube.com/@StartupBaithak" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">youtube.com/@StartupBaithak</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366] shrink-0"></i><a href="https://chat.whatsapp.com/startupbaithak" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Join Official WhatsApp Group</a></li>
+                        <li class="flex items-center gap-2 text-white/60"><i data-lucide="map-pin" class="w-4 h-4 text-baithak-saffron shrink-0"></i><span>Bihar &amp; Pan-India Chapters</span></li>
                     </ul>
                 </div>
             </div>
-            <div class="pt-6 text-center text-xs text-white/50">
-                © 2026 Startup Baithak. Built with Indian Entrepreneurial Spirit.
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+                <p>© 2026 Startup Baithak. Built for Indian Founders.</p>
+                <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="inline-flex items-center gap-1.5 text-white/60 hover:text-white transition-colors">
+                    <span>Back to top</span>
+                    <span>↑</span>
+                </a>
             </div>
         </div>
     </footer>
@@ -434,6 +586,6 @@
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=4"></script>
 </body>
 </html>

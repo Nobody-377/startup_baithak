@@ -423,6 +423,49 @@
     animation: confettiBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Horizontal Kinetic Marquee Strip */
+@keyframes marqueeScroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.marquee-wrapper {
+    overflow: hidden;
+    width: 100%;
+    user-select: none;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 18s linear infinite;
+    will-change: transform;
+}
+
+/* Animated Floating Ticket Pass */
+@keyframes ticketFloatTilt {
+    0%, 100% {
+        transform: translateY(0px) rotate(-2.5deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(1.5deg);
+    }
+}
+
+.ticket-float {
+    animation: ticketFloatTilt 5.5s ease-in-out infinite;
+    transform-style: preserve-3d;
+    transition: box-shadow 0.35s ease, transform 0.22s ease-out;
+}
+
+.ticket-float:hover {
+    animation-play-state: paused;
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

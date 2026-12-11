@@ -18,7 +18,7 @@
     <!-- Client-Side OCR for Screenshot UPI & Validity Check -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <!-- Shared Styles & Animations -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body class="bg-baithak-cream text-baithak-navy font-sans antialiased selection:bg-baithak-saffron selection:text-white">
 
@@ -398,9 +398,9 @@
     <!-- Footer -->
     <footer class="bg-baithak-navyDark text-white pt-14 pb-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
-                <div class="md:col-span-2 space-y-4">
-                    <div class="flex items-center gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+                <div class="md:col-span-5 space-y-4">
+                    <a href="index.html" class="inline-flex items-center gap-3">
                         <div class="w-9 h-10 bg-white rounded-xl p-1.5 flex items-center justify-center">
                             <svg viewBox="0 0 100 120" class="w-full h-full" fill="none">
                                 <path d="M18 8H58C76.7777 8 92 23.2223 92 42C92 46.5 91.1 50.8 89.5 54.7H18V8Z" fill="#FF7722"/>
@@ -408,31 +408,48 @@
                             </svg>
                         </div>
                         <span class="text-2xl font-extrabold tracking-tight">Startup <span class="text-baithak-saffron">Baithak</span></span>
-                    </div>
+                    </a>
                     <p class="text-sm text-white/70 max-w-md leading-relaxed">
-                        India's community-first startup pitch, roast, and mentorship chaupal. Helping ambitious builders solve real problems, raise capital, and get seen.
+                        India’s community-first startup chaupal—listening to builders, solving real problems together, and helping early-stage founders grow.
                     </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="https://www.youtube.com/@StartupBaithak" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-[#FF0000] text-white px-3.5 py-2 rounded-xl transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                            <span>YouTube Channel</span>
+                        </a>
+                        <a href="https://chat.whatsapp.com/startupbaithak" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-[#25D366] hover:text-baithak-navyDark text-white px-3.5 py-2 rounded-xl transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WhatsApp Community</span>
+                        </a>
+                    </div>
                 </div>
 
-                <div>
-                    <h4 class="font-bold text-sm uppercase tracking-wider text-baithak-saffron mb-4">Pages</h4>
+                <div class="md:col-span-3">
+                    <h4 class="font-bold text-xs uppercase tracking-widest text-white/50 mb-4">Pages</h4>
                     <ul class="space-y-2.5 text-sm text-white/75">
-                        <li><a href="index.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Home &amp; 5 Stages</a></li>
-                        <li><a href="events.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Events &amp; Featured Startups</a></li>
-                        <li><a href="register.html" class="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Register &amp; Pay</a></li>
+                        <li><a href="index.html#stages" class="inline-flex items-center gap-1.5 hover:text-baithak-saffron hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Home &amp; 5 Stages</a></li>
+                        <li><a href="events.html#featured" class="inline-flex items-center gap-1.5 hover:text-baithak-saffron hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Startups, Mentors &amp; Partners</a></li>
+                        <li><a href="index.html#concept" class="inline-flex items-center gap-1.5 hover:text-baithak-saffron hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Why Baithak</a></li>
+                        <li><a href="register.html" class="inline-flex items-center gap-1.5 hover:text-baithak-saffron hover:translate-x-1.5 transition-all duration-200"><span class="w-1.5 h-1.5 rounded-full bg-baithak-saffron"></span>Register &amp; Book Seat</a></li>
                     </ul>
                 </div>
 
-                <div>
-                    <h4 class="font-bold text-sm uppercase tracking-wider text-baithak-saffron mb-4">Connect</h4>
+                <div class="md:col-span-4">
+                    <h4 class="font-bold text-xs uppercase tracking-widest text-white/50 mb-4">Connect &amp; Community</h4>
                     <ul class="space-y-2.5 text-sm text-white/75">
-                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-baithak-saffron"></i> hello@startupbaithak.in</li>
-                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-baithak-saffron"></i> Bihar &amp; Pan-India Chapters</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-baithak-saffron shrink-0"></i><a href="mailto:hello@startupbaithak.in" class="hover:text-white transition-colors">hello@startupbaithak.in</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="youtube" class="w-4 h-4 text-[#FF4D4D] shrink-0"></i><a href="https://www.youtube.com/@StartupBaithak" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">youtube.com/@StartupBaithak</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366] shrink-0"></i><a href="https://chat.whatsapp.com/startupbaithak" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Join Official WhatsApp Group</a></li>
+                        <li class="flex items-center gap-2 text-white/60"><i data-lucide="map-pin" class="w-4 h-4 text-baithak-saffron shrink-0"></i><span>Bihar &amp; Pan-India Chapters</span></li>
                     </ul>
                 </div>
             </div>
-            <div class="pt-6 text-center text-xs text-white/50">
-                © 2026 Startup Baithak. Built with Indian Entrepreneurial Spirit.
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+                <p>© 2026 Startup Baithak. Built for Indian Founders.</p>
+                <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="inline-flex items-center gap-1.5 text-white/60 hover:text-white transition-colors">
+                    <span>Back to top</span>
+                    <span>↑</span>
+                </a>
             </div>
         </div>
     </footer>
@@ -501,6 +518,6 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=4"></script>
 </body>
 </html>

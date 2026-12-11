@@ -150,10 +150,10 @@ function replayKineticWipe() {
 
 if (!prefersReducedMotion) {
     const heroWords = [
-        "Don't pitch safe.",
         "Be bold.",
-        "Get roasted.",
-        "Raise faster."
+        "Listen deeply.",
+        "Solve live.",
+        "Scale together."
     ];
     const heroWordEl = document.getElementById('hero-kinetic-word');
     let heroWordIdx = 0;
@@ -175,17 +175,17 @@ if (!prefersReducedMotion) {
         },
         {
             title: "Be bold.",
-            sub: "Face the Roast Tank & sharpen every assumption.",
+            sub: "Step into deep listening & sharpen every assumption.",
             orbPos: { top: '42px', left: '74px' }
         },
         {
             title: "Be real.",
-            sub: "Solve real GTM & unit economics bottlenecks live.",
+            sub: "Solve tough GTM & execution roadblocks through live Samadhan.",
             orbPos: { top: '8px', left: '132px' }
         },
         {
-            title: "Get funded.",
-            sub: "Unlock warm intros to angels & micro-VCs.",
+            title: "Grow together.",
+            sub: "Connect with operators, mentors & right ecosystem enablers.",
             orbPos: { top: '80px', left: '124px' }
         },
         {
@@ -226,6 +226,56 @@ if (!prefersReducedMotion) {
         }, { threshold: 0.4 });
         wipeObserver.observe(wipeStage);
     }
+}
+
+// Live Countdown Timer (Landing Page)
+const cdDaysEl = document.getElementById('cd-days');
+const cdHoursEl = document.getElementById('cd-hours');
+const cdMinsEl = document.getElementById('cd-mins');
+const cdSecsEl = document.getElementById('cd-secs');
+
+if (cdDaysEl && cdHoursEl && cdMinsEl && cdSecsEl) {
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 14);
+    targetDate.setHours(targetDate.getHours() + 8);
+    targetDate.setMinutes(targetDate.getMinutes() + 45);
+
+    function updateCountdown() {
+        const distance = targetDate.getTime() - Date.now();
+        if (distance <= 0) {
+            cdDaysEl.textContent = '00';
+            cdHoursEl.textContent = '00';
+            cdMinsEl.textContent = '00';
+            cdSecsEl.textContent = '00';
+            return;
+        }
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        cdDaysEl.textContent = String(days).padStart(2, '0');
+        cdHoursEl.textContent = String(hours).padStart(2, '0');
+        cdMinsEl.textContent = String(minutes).padStart(2, '0');
+        cdSecsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+}
+
+// Hero Animated Ticket 3D Cursor Tilt (Landing Page)
+const heroTicket = document.getElementById('hero-ticket');
+if (heroTicket && !prefersReducedMotion) {
+    heroTicket.addEventListener('mousemove', (e) => {
+        const rect = heroTicket.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroTicket.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) translateY(-4px) scale(1.015)`;
+    });
+    heroTicket.addEventListener('mouseleave', () => {
+        heroTicket.style.transform = '';
+    });
 }
 
 // Event Filter Logic (Events Page)
