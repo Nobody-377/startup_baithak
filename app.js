@@ -268,7 +268,7 @@ if (baithakForm) {
     const BAITHAK_PAYEE_NAME = 'Rohit K';
     const BAITHAK_UPI_AID = 'uGICAgMCcoY7Baw';
     // Paste your deployed Google Apps Script Web App URL below (from google-apps-script.gs)
-    const SHEET_WEBHOOK_URL = '';
+    const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxCEyJPNRhbjibzExTE1sFiRbNV_57DzJIbNcV8K0dIsSKnTtyVulaF6bWEor2ZyfB4/exec';
 
     let currentPassId = null;
     let uploadedScreenshotData = null;
