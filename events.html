@@ -14,7 +14,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Shared Styles & Animations -->
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body class="bg-baithak-cream text-baithak-navy font-sans antialiased selection:bg-baithak-saffron selection:text-white">
 
@@ -69,29 +69,20 @@
         </div>
     </nav>
 
-    <!-- Upcoming & Recent Events Section -->
+    <!-- Upcoming Event Section -->
     <section id="events" class="py-14 sm:py-20 bg-baithak-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                <div>
-                    <span class="text-baithak-saffron font-bold text-xs uppercase tracking-widest">Meetups &amp; Workshops</span>
-                    <h1 class="text-3xl sm:text-5xl font-extrabold text-baithak-navy mt-2">Baithak Calendar</h1>
-                </div>
-
-                <!-- Interactive Filter Tabs -->
-                <div class="inline-flex p-1.5 rounded-2xl bg-white border border-baithak-navy/10 shadow-sm self-start">
-                    <button onclick="filterEvents('all')" id="tab-all" class="event-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-baithak-navy text-white transition-all">All Events</button>
-                    <button onclick="filterEvents('upcoming')" id="tab-upcoming" class="event-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-baithak-navy hover:bg-gray-100 transition-all">Upcoming</button>
-                    <button onclick="filterEvents('recent')" id="tab-recent" class="event-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-baithak-navy hover:bg-gray-100 transition-all">Recent Recap</button>
-                </div>
+            <div class="reveal text-center max-w-2xl mx-auto mb-12">
+                <span class="text-baithak-saffron font-bold text-xs uppercase tracking-widest">Meetups &amp; Workshops</span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-baithak-navy mt-2">Baithak Calendar</h1>
             </div>
 
-            <!-- Events Grid -->
-            <div id="events-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Events Grid (Single Featured Edition #01) -->
+            <div id="events-grid" class="max-w-lg mx-auto">
                 <!-- Upcoming Event Card -->
                 <div style="--reveal-delay: 0ms" data-category="upcoming" class="event-card reveal card-lift group bg-white rounded-3xl overflow-hidden border border-baithak-navy/10 shadow-xl flex flex-col justify-between">
                     <div>
-                        <div class="bg-baithak-navy p-6 text-white relative lg:min-h-[224px]">
+                        <div class="bg-baithak-navy p-6 text-white relative">
                             <div class="flex justify-between items-center mb-3">
                                 <span class="px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold uppercase inline-flex items-center gap-1.5">
                                     <span class="relative flex h-2 w-2">
@@ -100,7 +91,7 @@
                                     </span>
                                     Upcoming • Registrations Open
                                 </span>
-                                <span class="text-xs font-semibold text-white/70">Edition #04</span>
+                                <span class="text-xs font-semibold text-white/70">Edition #01</span>
                             </div>
                             <h3 class="text-2xl font-extrabold leading-snug">Startup Baithak: Showcase, Samadhan &amp; Growth Workshop</h3>
                             <p class="text-xs text-white/80 mt-2 flex items-center gap-1.5">
@@ -112,96 +103,25 @@
                             <div class="grid grid-cols-2 gap-3 text-xs">
                                 <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
                                     <span class="text-gray-500 block">Date &amp; Time</span>
-                                    <span class="font-bold text-baithak-navy mt-0.5 block">20 Dec 2026 • 4:00 PM</span>
+                                    <span class="font-bold text-baithak-navy mt-0.5 block">26 Dec 2026 • 11 AM – 5 PM</span>
                                 </div>
                                 <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
                                     <span class="text-gray-500 block">Venue</span>
-                                    <span class="font-bold text-baithak-navy mt-0.5 block">Patna Innovation Hub</span>
+                                    <span class="font-bold text-baithak-navy mt-0.5 block">Quad AI School of Technology</span>
                                 </div>
                             </div>
                             <p class="text-sm text-gray-600">
                                 8–10 curated founders take the Baithak chair for deep listening and live Samadhan problem-solving, followed by a hands-on Skill Karyashala and chai networking.
                             </p>
+                            <div class="p-3 rounded-2xl bg-baithak-saffronLight/70 border border-baithak-saffron/30 text-xs font-bold text-baithak-navy">
+                                Entry Rule: Website registration is mandatory for both Founders (₹199) and Audience (Free).
+                            </div>
                         </div>
                     </div>
                     <div class="px-6 pb-6 pt-2">
                         <a href="register.html?tier=pitcher" class="btn-sheen block w-full text-center py-3.5 rounded-2xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-bold text-sm transition-all">
-                            Register for Edition #04 <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                            Register for Edition #01 <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
                         </a>
-                    </div>
-                </div>
-
-                <!-- Recent Event 1 -->
-                <div style="--reveal-delay: 100ms" data-category="recent" class="event-card reveal card-lift group bg-white rounded-3xl overflow-hidden border border-baithak-navy/10 shadow-xl flex flex-col justify-between">
-                    <div>
-                        <div class="bg-baithak-navy p-6 text-white relative lg:min-h-[224px]">
-                            <div class="flex justify-between items-center mb-3">
-                                <span class="px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold uppercase">Completed • Edition #03</span>
-                                <span class="text-xs font-semibold text-white/70">Nov 2026</span>
-                            </div>
-                            <h3 class="text-2xl font-extrabold leading-snug">D2C &amp; Bharat SaaS Special</h3>
-                            <p class="text-xs text-white/80 mt-2 flex items-center gap-1.5">
-                                <i data-lucide="sparkles" class="w-4 h-4 text-baithak-saffron shrink-0 sparkle-twinkle"></i>
-                                Workshop: Unit Economics &amp; CAC Mastery
-                            </p>
-                        </div>
-                        <div class="p-6 space-y-4">
-                            <div class="grid grid-cols-2 gap-3 text-xs">
-                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
-                                    <span class="text-gray-500 block">Attendance</span>
-                                    <span class="font-bold text-baithak-navy mt-0.5 block">65 Attendees</span>
-                                </div>
-                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
-                                    <span class="text-gray-500 block">Live Pitches</span>
-                                    <span class="font-bold text-baithak-navy mt-0.5 block">9 Pitches</span>
-                                </div>
-                            </div>
-                            <p class="text-sm text-gray-600">
-                                9 early-stage founders pitched consumer brands and SaaS tools. Two startups secured follow-up meetings with micro-VCs within 7 days of the Baithak.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <button onclick="showToast('Highlights reel & pitch deck takeaways unlocked in our community newsletter!', 'info')" class="btn-sheen block w-full text-center py-3.5 rounded-2xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-bold text-sm transition-all">
-                            View Event Takeaways <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Recent Event 2 -->
-                <div style="--reveal-delay: 200ms" data-category="recent" class="event-card reveal card-lift group bg-white rounded-3xl overflow-hidden border border-baithak-navy/10 shadow-xl flex flex-col justify-between">
-                    <div>
-                        <div class="bg-baithak-navy p-6 text-white relative lg:min-h-[224px]">
-                            <div class="flex justify-between items-center mb-3">
-                                <span class="px-3 py-1 rounded-full bg-baithak-saffron text-white text-xs font-extrabold uppercase">Completed • Edition #02</span>
-                                <span class="text-xs font-semibold text-white/70">Oct 2026</span>
-                            </div>
-                            <h3 class="text-2xl font-extrabold leading-snug">AgriTech &amp; Rural Innovation Chaupal</h3>
-                            <p class="text-xs text-white/80 mt-2 flex items-center gap-1.5">
-                                <i data-lucide="sparkles" class="w-4 h-4 text-baithak-saffron shrink-0 sparkle-twinkle"></i>
-                                Workshop: Building Distribution in Tier-2/3 India
-                            </p>
-                        </div>
-                        <div class="p-6 space-y-4">
-                            <div class="grid grid-cols-2 gap-3 text-xs">
-                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
-                                    <span class="text-gray-500 block">Attendance</span>
-                                    <span class="font-bold text-baithak-navy mt-0.5 block">50 Attendees</span>
-                                </div>
-                                <div class="p-3 rounded-2xl bg-baithak-cream group-hover:bg-baithak-saffronLight/60 transition-colors duration-300">
-                                    <span class="text-gray-500 block">Live Pitches</span>
-                                    <span class="font-bold text-baithak-navy mt-0.5 block">7 Pitches</span>
-                                </div>
-                            </div>
-                            <p class="text-sm text-gray-600">
-                                Focused on grassroots supply-chain and agritech startups. Featured live mentorship on government grants and angel syndicate term sheets.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <button onclick="showToast('Edition #02 Winner: KrishiMitra ColdChain (Featured below!)', 'info')" class="btn-sheen block w-full text-center py-3.5 rounded-2xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-bold text-sm transition-all">
-                            See Winning Startup <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-                        </button>
                     </div>
                 </div>
             </div>
@@ -258,211 +178,32 @@
         </div>
     </div>
 
-    <!-- Ecosystem Showcase: Featured Startups, Mentors, Investors & Partners -->
+    <!-- Ecosystem Showcase: Mentors & Partners -->
     <section id="featured" class="py-16 sm:py-24 bg-white border-t border-baithak-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="reveal text-center max-w-3xl mx-auto mb-14">
                 <span class="text-baithak-saffron font-bold text-xs uppercase tracking-widest">Our Growing Ecosystem</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-baithak-navy mt-2">Builders, Mentors &amp; Partners at the Baithak</h2>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-baithak-navy mt-2">Mentors &amp; Partners at the Baithak</h2>
                 <p class="text-gray-600 mt-3 text-sm sm:text-base leading-relaxed">
-                    Meet the early-stage startups that have shared their journey with us, along with the operators, mentors, investors, and ecosystem partners helping them scale.
+                    Meet the community partners powering Startup Baithak #01—our curated mentor panel is being announced soon.
                 </p>
             </div>
 
-            <!-- A. Startups That Pulled Up a Chair -->
-            <div class="mb-20">
-                <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-baithak-saffron bg-baithak-saffronLight px-3 py-1 rounded-full mb-2">
-                            <i data-lucide="rocket" class="w-3.5 h-3.5"></i> Featured Startups
-                        </span>
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-baithak-navy">Startups That Pulled Up a Chair</h3>
+            <!-- Mentors Block (Announcing Soon) -->
+            <div class="max-w-3xl mx-auto mb-16">
+                <div style="--reveal-delay: 0ms" class="reveal card-lift bg-baithak-cream rounded-3xl border border-baithak-navy/10 p-8 sm:p-10 text-center">
+                    <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-white border border-baithak-navy/10 text-baithak-saffron flex items-center justify-center">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
                     </div>
-                    <a href="register.html?tier=pitcher" class="group text-sm font-bold text-baithak-saffron hover:underline flex items-center gap-1">
-                        <span>Apply to Get Featured</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Startup 1: KrishiSetu -->
-                    <div style="--reveal-delay: 0ms" class="reveal card-lift hall-card group rounded-3xl bg-baithak-cream border border-baithak-navy/10 p-6 flex flex-col justify-between hover:shadow-xl hover:border-baithak-saffron/40">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-2xl bg-baithak-navy text-white font-extrabold text-base flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                                    KS
-                                </div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider bg-white border border-baithak-navy/10 text-gray-600 px-2.5 py-1 rounded-full">
-                                    AgriTech
-                                </span>
-                            </div>
-                            <h4 class="font-bold text-lg text-baithak-navy mb-1">KrishiSetu</h4>
-                            <p class="text-xs text-gray-500 font-medium mb-3">Episode #01 • Patna Chapter</p>
-                            <p class="text-sm text-gray-700 leading-relaxed mb-4">
-                                Connecting small-holder farmers directly with regional mandis and cold-storage logistics without middlemen.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-baithak-navy/10 flex items-center justify-between text-xs">
-                            <span class="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Samadhan: GTM &amp; Ops</span>
-                        </div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-baithak-saffron block mb-1">Operators &amp; Builders</span>
+                    <h3 class="font-extrabold text-2xl sm:text-3xl text-baithak-navy">Our Baithak Mentors</h3>
+                    <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-baithak-saffron/30 text-baithak-navy text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-baithak-saffron animate-pulse"></span>
+                        <span>Announcing Soon</span>
                     </div>
-
-                    <!-- Startup 2: MithilaPath -->
-                    <div style="--reveal-delay: 80ms" class="reveal card-lift hall-card group rounded-3xl bg-baithak-cream border border-baithak-navy/10 p-6 flex flex-col justify-between hover:shadow-xl hover:border-baithak-saffron/40">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-2xl bg-baithak-saffron text-white font-extrabold text-base flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                                    MP
-                                </div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider bg-white border border-baithak-navy/10 text-gray-600 px-2.5 py-1 rounded-full">
-                                    EdTech
-                                </span>
-                            </div>
-                            <h4 class="font-bold text-lg text-baithak-navy mb-1">MithilaPath</h4>
-                            <p class="text-xs text-gray-500 font-medium mb-3">Episode #02 • Darbhanga &amp; Patna</p>
-                            <p class="text-sm text-gray-700 leading-relaxed mb-4">
-                                Vernacular skill-building and job-readiness platform tailored for Tier-2 and Tier-3 college graduates.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-baithak-navy/10 flex items-center justify-between text-xs">
-                            <span class="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Samadhan: B2B Pricing</span>
-                        </div>
-                    </div>
-
-                    <!-- Startup 3: SwasthyaVani -->
-                    <div style="--reveal-delay: 160ms" class="reveal card-lift hall-card group rounded-3xl bg-baithak-cream border border-baithak-navy/10 p-6 flex flex-col justify-between hover:shadow-xl hover:border-baithak-saffron/40">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-2xl bg-baithak-navy text-white font-extrabold text-base flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                                    SV
-                                </div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider bg-white border border-baithak-navy/10 text-gray-600 px-2.5 py-1 rounded-full">
-                                    HealthTech
-                                </span>
-                            </div>
-                            <h4 class="font-bold text-lg text-baithak-navy mb-1">SwasthyaVani</h4>
-                            <p class="text-xs text-gray-500 font-medium mb-3">Episode #02 • Muzaffarpur</p>
-                            <p class="text-sm text-gray-700 leading-relaxed mb-4">
-                                Voice-first teleconsultation and diagnostic booking network bridging rural clinics with specialist doctors.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-baithak-navy/10 flex items-center justify-between text-xs">
-                            <span class="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Samadhan: Clinic Onboarding</span>
-                        </div>
-                    </div>
-
-                    <!-- Startup 4: HastKala Collective -->
-                    <div style="--reveal-delay: 240ms" class="reveal card-lift hall-card group rounded-3xl bg-baithak-cream border border-baithak-navy/10 p-6 flex flex-col justify-between hover:shadow-xl hover:border-baithak-saffron/40">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-2xl bg-baithak-saffron text-white font-extrabold text-base flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                                    HK
-                                </div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider bg-white border border-baithak-navy/10 text-gray-600 px-2.5 py-1 rounded-full">
-                                    D2C &amp; Craft
-                                </span>
-                            </div>
-                            <h4 class="font-bold text-lg text-baithak-navy mb-1">HastKala Collective</h4>
-                            <p class="text-xs text-gray-500 font-medium mb-3">Episode #03 • Madhubani</p>
-                            <p class="text-sm text-gray-700 leading-relaxed mb-4">
-                                Empowering local artisans to export authentic handloom and Madhubani craft directly to global buyers.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-baithak-navy/10 flex items-center justify-between text-xs">
-                            <span class="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Samadhan: D2C Supply Chain</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- B. Mentors & Investors on Our Panel -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-                <!-- Mentors Block -->
-                <div style="--reveal-delay: 0ms" class="reveal card-lift bg-baithak-cream rounded-3xl border border-baithak-navy/10 p-6 sm:p-8">
-                    <div class="flex items-center justify-between mb-6">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-widest text-baithak-saffron block mb-1">Operators &amp; Builders</span>
-                            <h3 class="font-extrabold text-xl sm:text-2xl text-baithak-navy">Our Baithak Mentors</h3>
-                        </div>
-                        <span class="w-10 h-10 rounded-2xl bg-white border border-baithak-navy/10 text-baithak-saffron flex items-center justify-center">
-                            <i data-lucide="cpu" class="w-5 h-5"></i>
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-white rounded-2xl border border-baithak-navy/10 p-4 flex items-center gap-3.5 hover:border-baithak-saffron/40 transition-colors">
-                            <div class="w-11 h-11 rounded-full bg-baithak-navy text-white font-bold text-sm flex items-center justify-center shrink-0">RK</div>
-                            <div>
-                                <h4 class="font-bold text-sm text-baithak-navy">Rohan Kulkarni</h4>
-                                <p class="text-xs text-gray-500">Product &amp; Growth Operator</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-baithak-navy/10 p-4 flex items-center gap-3.5 hover:border-baithak-saffron/40 transition-colors">
-                            <div class="w-11 h-11 rounded-full bg-baithak-saffron text-white font-bold text-sm flex items-center justify-center shrink-0">AS</div>
-                            <div>
-                                <h4 class="font-bold text-sm text-baithak-navy">Ananya Sinha</h4>
-                                <p class="text-xs text-gray-500">D2C &amp; Brand Strategist</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-baithak-navy/10 p-4 flex items-center gap-3.5 hover:border-baithak-saffron/40 transition-colors">
-                            <div class="w-11 h-11 rounded-full bg-baithak-saffron text-white font-bold text-sm flex items-center justify-center shrink-0">VM</div>
-                            <div>
-                                <h4 class="font-bold text-sm text-baithak-navy">Vikramaditya Mishra</h4>
-                                <p class="text-xs text-gray-500">Tech Architecture &amp; SaaS</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-baithak-navy/10 p-4 flex items-center gap-3.5 hover:border-baithak-saffron/40 transition-colors">
-                            <div class="w-11 h-11 rounded-full bg-baithak-navy text-white font-bold text-sm flex items-center justify-center shrink-0">NP</div>
-                            <div>
-                                <h4 class="font-bold text-sm text-baithak-navy">Neha Prakash</h4>
-                                <p class="text-xs text-gray-500">Legal, Compliance &amp; IP</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Investors & Ecosystem Enablers Block -->
-                <div style="--reveal-delay: 100ms" class="reveal card-lift bg-baithak-cream rounded-3xl border border-baithak-navy/10 p-6 sm:p-8">
-                    <div class="flex items-center justify-between mb-6">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-widest text-baithak-saffron block mb-1">Backing Early Builders</span>
-                            <h3 class="font-extrabold text-xl sm:text-2xl text-baithak-navy">Investors &amp; Angels</h3>
-                        </div>
-                        <span class="w-10 h-10 rounded-2xl bg-white border border-baithak-navy/10 text-baithak-saffron flex items-center justify-center">
-                            <i data-lucide="handshake" class="w-5 h-5"></i>
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-white rounded-2xl border border-baithak-navy/10 p-4 flex items-center gap-3.5 hover:border-baithak-saffron/40 transition-colors">
-                            <div class="w-11 h-11 rounded-full bg-baithak-saffron text-white font-bold text-sm flex items-center justify-center shrink-0">SK</div>
-                            <div>
-                                <h4 class="font-bold text-sm text-baithak-navy">Siddharth Kejriwal</h4>
-                                <p class="text-xs text-gray-500">Angel Investor • Early Stage</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-baithak-navy/10 p-4 flex items-center gap-3.5 hover:border-baithak-saffron/40 transition-colors">
-                            <div class="w-11 h-11 rounded-full bg-baithak-navy text-white font-bold text-sm flex items-center justify-center shrink-0">PV</div>
-                            <div>
-                                <h4 class="font-bold text-sm text-baithak-navy">Purvanchal Ventures</h4>
-                                <p class="text-xs text-gray-500">Micro-Fund &amp; Seed Syndicate</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-baithak-navy/10 p-4 flex items-center gap-3.5 hover:border-baithak-saffron/40 transition-colors">
-                            <div class="w-11 h-11 rounded-full bg-baithak-navy text-white font-bold text-sm flex items-center justify-center shrink-0">MG</div>
-                            <div>
-                                <h4 class="font-bold text-sm text-baithak-navy">Meera Gupta</h4>
-                                <p class="text-xs text-gray-500">Operator Angel • FinTech</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-baithak-navy/10 p-4 flex items-center gap-3.5 hover:border-baithak-saffron/40 transition-colors">
-                            <div class="w-11 h-11 rounded-full bg-baithak-saffron text-white font-bold text-sm flex items-center justify-center shrink-0">BA</div>
-                            <div>
-                                <h4 class="font-bold text-sm text-baithak-navy">Bharat Seed Network</h4>
-                                <p class="text-xs text-gray-500">Tier-2 Startup Catalyst</p>
-                            </div>
-                        </div>
-                    </div>
+                    <p class="text-sm text-gray-600 mt-4 max-w-md mx-auto leading-relaxed">
+                        We are finalizing an experienced lineup of founders, product operators, and domain experts for Startup Baithak #01. Stay tuned!
+                    </p>
                 </div>
             </div>
 
@@ -471,26 +212,47 @@
                 <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 block mb-6">
                     Ecosystem &amp; Community Partners
                 </span>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-                    <div class="card-lift bg-white rounded-2xl border border-baithak-navy/10 py-4 px-3 flex flex-col items-center justify-center">
-                        <span class="font-extrabold text-sm text-baithak-navy">Patna Innovation Hub</span>
-                        <span class="text-[11px] text-gray-400 mt-0.5">Incubation Partner</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="card-lift bg-white rounded-2xl border border-baithak-navy/10 py-5 px-4 flex flex-col items-center justify-between">
+                        <div class="h-14 flex items-center justify-center mb-3">
+                            <img src="assets/logos/quad-ai-icon.png" alt="Quad AI School of Technology logo" class="h-12 w-12 object-contain">
+                        </div>
+                        <div>
+                            <span class="block font-extrabold text-sm text-baithak-navy leading-snug">Quad AI School of Technology</span>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-baithak-saffron mt-1">Venue Partner</span>
+                        </div>
                     </div>
-                    <div class="card-lift bg-white rounded-2xl border border-baithak-navy/10 py-4 px-3 flex flex-col items-center justify-center">
-                        <span class="font-extrabold text-sm text-baithak-navy">Bihar Founders Club</span>
-                        <span class="text-[11px] text-gray-400 mt-0.5">Community Partner</span>
+
+                    <div class="card-lift bg-white rounded-2xl border border-baithak-navy/10 py-5 px-4 flex flex-col items-center justify-between">
+                        <div class="h-14 flex items-center justify-center mb-3">
+                            <div class="bg-black rounded-xl px-3.5 py-2 flex items-center justify-center">
+                                <img src="assets/logos/school2startup.jpg" alt="School2Startup logo" class="h-7 w-auto object-contain">
+                            </div>
+                        </div>
+                        <div>
+                            <span class="block font-extrabold text-sm text-baithak-navy leading-snug">School2Startup</span>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-baithak-saffron mt-1">Organised With</span>
+                        </div>
                     </div>
-                    <div class="card-lift bg-white rounded-2xl border border-baithak-navy/10 py-4 px-3 flex flex-col items-center justify-center">
-                        <span class="font-extrabold text-sm text-baithak-navy">WorkAdda Co-Working</span>
-                        <span class="text-[11px] text-gray-400 mt-0.5">Venue Partner</span>
+
+                    <div class="card-lift bg-white rounded-2xl border border-baithak-navy/10 py-5 px-4 flex flex-col items-center justify-between">
+                        <div class="h-14 flex items-center justify-center mb-3">
+                            <img src="assets/logos/unjob-icon.png" alt="Unjob.ai logo" class="h-12 w-12 object-contain">
+                        </div>
+                        <div>
+                            <span class="block font-extrabold text-sm text-baithak-navy leading-snug">Unjob.ai</span>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-baithak-saffron mt-1">Sponsor</span>
+                        </div>
                     </div>
-                    <div class="card-lift bg-white rounded-2xl border border-baithak-navy/10 py-4 px-3 flex flex-col items-center justify-center">
-                        <span class="font-extrabold text-sm text-baithak-navy">Udyam Legal Desk</span>
-                        <span class="text-[11px] text-gray-400 mt-0.5">Knowledge Partner</span>
-                    </div>
-                    <div class="card-lift col-span-2 sm:col-span-1 bg-white rounded-2xl border border-baithak-navy/10 py-4 px-3 flex flex-col items-center justify-center">
-                        <span class="font-extrabold text-sm text-baithak-navy">Campus E-Cells</span>
-                        <span class="text-[11px] text-gray-400 mt-0.5">Outreach Partner</span>
+
+                    <div class="card-lift bg-white rounded-2xl border border-baithak-navy/10 py-5 px-4 flex flex-col items-center justify-between">
+                        <div class="h-14 flex items-center justify-center mb-3">
+                            <img src="assets/logos/upstox.svg" alt="Upstox logo" class="h-8 w-auto object-contain">
+                        </div>
+                        <div>
+                            <span class="block font-extrabold text-sm text-baithak-navy leading-snug">Upstox</span>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-baithak-saffron mt-1">Partnership</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -510,11 +272,13 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center gap-3.5 w-full lg:w-auto shrink-0">
-                    <a href="https://www.youtube.com/@StartupBaithak" target="_blank" rel="noopener noreferrer" class="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#FF0000] hover:bg-[#D90000] text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition-all active:scale-95">
-                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                    <a href="https://youtube.com/@startupbaithak?si=bQiMPuxjexK10aOs" target="_blank" rel="noopener noreferrer" class="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#FF0000] hover:bg-[#D90000] text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition-all active:scale-95">
+                        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
                         <span>Watch on YouTube</span>
                     </a>
-                    <a href="https://chat.whatsapp.com/startupbaithak" target="_blank" rel="noopener noreferrer" class="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-baithak-navyDark font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition-all active:scale-95">
+                    <a href="https://chat.whatsapp.com/Kva7794Ga2hEe2kpm3VYZ0?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" class="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-baithak-navyDark font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition-all active:scale-95">
                         <i data-lucide="message-circle" class="w-5 h-5"></i>
                         <span>Join WhatsApp Community</span>
                     </a>
@@ -541,11 +305,11 @@
                         India’s community-first startup chaupal—listening to builders, solving real problems together, and helping early-stage founders grow.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <a href="https://www.youtube.com/@StartupBaithak" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-[#FF0000] text-white px-3.5 py-2 rounded-xl transition-colors">
-                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        <a href="https://youtube.com/@startupbaithak?si=bQiMPuxjexK10aOs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-[#FF0000] text-white px-3.5 py-2 rounded-xl transition-colors">
+                            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                             <span>YouTube Channel</span>
                         </a>
-                        <a href="https://chat.whatsapp.com/startupbaithak" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-[#25D366] hover:text-baithak-navyDark text-white px-3.5 py-2 rounded-xl transition-colors">
+                        <a href="https://chat.whatsapp.com/Kva7794Ga2hEe2kpm3VYZ0?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-[#25D366] hover:text-baithak-navyDark text-white px-3.5 py-2 rounded-xl transition-colors">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
                             <span>WhatsApp Community</span>
                         </a>
@@ -566,8 +330,8 @@
                     <h4 class="font-bold text-xs uppercase tracking-widest text-white/50 mb-4">Connect &amp; Community</h4>
                     <ul class="space-y-2.5 text-sm text-white/75">
                         <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-baithak-saffron shrink-0"></i><a href="mailto:hello@startupbaithak.in" class="hover:text-white transition-colors">hello@startupbaithak.in</a></li>
-                        <li class="flex items-center gap-2"><i data-lucide="youtube" class="w-4 h-4 text-[#FF4D4D] shrink-0"></i><a href="https://www.youtube.com/@StartupBaithak" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">youtube.com/@StartupBaithak</a></li>
-                        <li class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366] shrink-0"></i><a href="https://chat.whatsapp.com/startupbaithak" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Join Official WhatsApp Group</a></li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 fill-current text-[#FF4D4D] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><a href="https://youtube.com/@startupbaithak?si=bQiMPuxjexK10aOs" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">youtube.com/@startupbaithak</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366] shrink-0"></i><a href="https://chat.whatsapp.com/Kva7794Ga2hEe2kpm3VYZ0?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Join Official WhatsApp Group</a></li>
                         <li class="flex items-center gap-2 text-white/60"><i data-lucide="map-pin" class="w-4 h-4 text-baithak-saffron shrink-0"></i><span>Bihar &amp; Pan-India Chapters</span></li>
                     </ul>
                 </div>
@@ -587,6 +351,6 @@
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=7"></script>
 </body>
 </html>

@@ -235,10 +235,7 @@ const cdMinsEl = document.getElementById('cd-mins');
 const cdSecsEl = document.getElementById('cd-secs');
 
 if (cdDaysEl && cdHoursEl && cdMinsEl && cdSecsEl) {
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 14);
-    targetDate.setHours(targetDate.getHours() + 8);
-    targetDate.setMinutes(targetDate.getMinutes() + 45);
+    const targetDate = new Date('2026-12-26T11:00:00+05:30');
 
     function updateCountdown() {
         const distance = targetDate.getTime() - Date.now();
@@ -574,7 +571,7 @@ if (baithakForm) {
 
             isScanningScreenshot = true;
             const selectedPass = document.querySelector('input[name="passType"]:checked')?.value || 'pitcher';
-            const expectedAmount = selectedPass === 'pitcher' ? 499 : 199;
+            const expectedAmount = selectedPass === 'pitcher' ? 199 : 0;
             const ocrResult = await analyzePaymentScreenshot(compressed.previewUrl, expectedAmount);
             isScanningScreenshot = false;
 
@@ -663,31 +660,55 @@ if (baithakForm) {
 
     function getDetailsPayload(status, issueDetails = '') {
         const selectedPass = document.querySelector('input[name="passType"]:checked')?.value || 'pitcher';
-        const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || 'QR Code';
-        const amount = selectedPass === 'pitcher' ? '₹499' : '₹199';
+        const isFree = selectedPass !== 'pitcher';
+        const payMethod = isFree ? 'Free Entry' : (document.querySelector('input[name="payMethod"]:checked')?.value || 'QR Code');
+        const amount = isFree ? 'Free (₹0)' : '₹199';
         return {
             timestamp: new Date().toISOString(),
             passId: currentPassId,
             name: document.getElementById('founderName').value.trim(),
             email: document.getElementById('email').value.trim(),
             phone: document.getElementById('phone').value.trim(),
-            startupName: document.getElementById('startupName').value.trim(),
-            stage: document.getElementById('startupStage').value,
-            ideaSummary: document.getElementById('ideaSummary').value.trim(),
+            startupName: isFree ? 'Audience Pass' : document.getElementById('startupName').value.trim(),
+            stage: isFree ? 'Audience' : document.getElementById('startupStage').value,
+            ideaSummary: isFree ? 'Audience & Workshop Attendee' : document.getElementById('ideaSummary').value.trim(),
             tier: selectedPass === 'pitcher' ? 'Founder Pitch Slot' : 'Workshop & Audience Pass',
             amount: amount,
             payMethod: payMethod,
-            payerUpiId: document.getElementById('payerUpiId')?.value.trim() || '',
-            utr: document.getElementById('upiUtr')?.value.trim() || '',
-            screenshotBase64: uploadedScreenshotData ? uploadedScreenshotData.base64 : '',
-            screenshotMimeType: uploadedScreenshotData ? uploadedScreenshotData.mimeType : '',
+            payerUpiId: isFree ? 'N/A (Free)' : (document.getElementById('payerUpiId')?.value.trim() || ''),
+            utr: isFree ? 'Free Entry' : (document.getElementById('upiUtr')?.value.trim() || ''),
+            screenshotBase64: (!isFree && uploadedScreenshotData) ? uploadedScreenshotData.base64 : '',
+            screenshotMimeType: (!isFree && uploadedScreenshotData) ? uploadedScreenshotData.mimeType : '',
             status: status,
             issueDetails: issueDetails
         };
     }
 
+    function openConfirmationAndReset({ passId, startupName, amountLabel, utrLabel, detailsHtml, withConfetti }) {
+        document.getElementById('modal-pass-id').textContent = passId;
+        document.getElementById('modal-startup').textContent = startupName;
+        document.getElementById('modal-amount').textContent = amountLabel;
+        document.getElementById('modal-utr').textContent = utrLabel;
+        document.getElementById('modal-details').innerHTML = detailsHtml;
+
+        document.getElementById('confirmation-modal').classList.remove('hidden');
+        if (withConfetti) spawnModalConfetti();
+
+        baithakForm.reset();
+        window.clearScreenshot();
+        currentPassId = null;
+        document.getElementById('hasPaymentIssue').checked = false;
+        window.toggleIssuePanel();
+        window.backToDetailsStep();
+        window.updatePricing();
+    }
+
     window.proceedToPaymentStep = async function() {
-        const detailsFields = ['founderName', 'phone', 'email', 'startupName', 'ideaSummary'];
+        const selectedPass = document.querySelector('input[name="passType"]:checked')?.value || 'pitcher';
+        const isPitcher = selectedPass === 'pitcher';
+        const detailsFields = isPitcher
+            ? ['founderName', 'phone', 'email', 'startupName', 'ideaSummary']
+            : ['founderName', 'phone', 'email'];
         for (const id of detailsFields) {
             const field = document.getElementById(id);
             if (field && !field.reportValidity()) {
@@ -699,6 +720,36 @@ if (baithakForm) {
             currentPassId = '#SB-' + Math.floor(1000 + Math.random() * 9000);
         }
 
+        if (!isPitcher) {
+            const step1Btn = document.getElementById('step1-btn');
+            if (step1Btn) {
+                step1Btn.disabled = true;
+                step1Btn.classList.add('opacity-70');
+            }
+            const payload = getDetailsPayload('Confirmed - Free Audience Pass');
+            const syncResult = await syncToPrivateSheet(payload);
+            if (step1Btn) {
+                step1Btn.disabled = false;
+                step1Btn.classList.remove('opacity-70');
+            }
+
+            let statusLabel = 'Free Entry Confirmed';
+            if (!syncResult.ok && syncResult.reason !== 'not_configured') {
+                statusLabel = `Issue - Our Side (${syncResult.reason})`;
+                showToast('Sheet sync error on our side — please share your Pass ID on WhatsApp.', 'info');
+            }
+
+            openConfirmationAndReset({
+                passId: currentPassId,
+                startupName: payload.startupName,
+                amountLabel: 'Free (₹0)',
+                utrLabel: statusLabel,
+                detailsHtml: `Shukriya, <strong>${payload.name}</strong>! Your free seat for <strong>${payload.tier}</strong> has been confirmed under <strong>${currentPassId}</strong>. We'll send your entry QR on WhatsApp.`,
+                withConfetti: true
+            });
+            return;
+        }
+
         const name = document.getElementById('founderName').value.trim();
         const phone = document.getElementById('phone').value.trim();
         const email = document.getElementById('email').value.trim();
@@ -707,6 +758,7 @@ if (baithakForm) {
         document.getElementById('step-details').classList.add('hidden');
         document.getElementById('step-payment').classList.remove('hidden');
         document.getElementById('summary-payment-locked').classList.add('hidden');
+        document.getElementById('summary-free-note')?.classList.add('hidden');
         document.getElementById('summary-payment-unlocked').classList.remove('hidden');
 
         const pill1 = document.getElementById('step-pill-1');
@@ -714,8 +766,7 @@ if (baithakForm) {
         pill1.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold';
         pill2.className = 'px-3 py-1 rounded-full bg-baithak-navy text-white text-xs font-extrabold';
 
-        const selectedPass = document.querySelector('input[name="passType"]:checked')?.value || 'pitcher';
-        renderUpiPaymentDetails(selectedPass === 'pitcher' ? 499 : 199);
+        renderUpiPaymentDetails(199);
 
         const upiInput = document.getElementById('payerUpiId');
         const hasIssue = document.getElementById('hasPaymentIssue')?.checked;
@@ -735,7 +786,10 @@ if (baithakForm) {
         document.getElementById('step-payment').classList.add('hidden');
         document.getElementById('step-details').classList.remove('hidden');
         document.getElementById('summary-payment-unlocked').classList.add('hidden');
-        document.getElementById('summary-payment-locked').classList.remove('hidden');
+
+        const selectedPass = document.querySelector('input[name="passType"]:checked')?.value || 'pitcher';
+        document.getElementById('summary-payment-locked')?.classList.toggle('hidden', selectedPass !== 'pitcher');
+        document.getElementById('summary-free-note')?.classList.toggle('hidden', selectedPass === 'pitcher');
 
         const pill1 = document.getElementById('step-pill-1');
         const pill2 = document.getElementById('step-pill-2');
@@ -759,7 +813,7 @@ if (baithakForm) {
 
     function updateSubmitButtonLabel() {
         const selectedPass = document.querySelector('input[name="passType"]:checked')?.value || 'pitcher';
-        const amountNum = selectedPass === 'pitcher' ? 499 : 199;
+        const amountNum = selectedPass === 'pitcher' ? 199 : 0;
         const hasIssue = document.getElementById('hasPaymentIssue')?.checked;
         const submitBtnText = document.getElementById('submit-btn-text');
         if (!submitBtnText) return;
@@ -769,7 +823,7 @@ if (baithakForm) {
         } else {
             submitBtnText.textContent = selectedPass === 'pitcher'
                 ? `Submit ₹${amountNum} Payment & Lock Pitch Slot`
-                : `Submit ₹${amountNum} Payment & Book Seat`;
+                : 'Confirm Free Seat';
         }
     }
 
@@ -793,22 +847,51 @@ if (baithakForm) {
         const selectedPass = document.querySelector('input[name="passType"]:checked').value;
         const summaryTier = document.getElementById('summary-tier');
         const summaryPrice = document.getElementById('summary-price');
-        const amountNum = selectedPass === 'pitcher' ? 499 : 199;
+        const step1BtnText = document.getElementById('step1-btn-text');
+        const stepPill2 = document.getElementById('step-pill-2');
+        const isPitcher = selectedPass === 'pitcher';
+        const amountNum = isPitcher ? 199 : 0;
 
-        if (selectedPass === 'pitcher') {
+        const startupNameWrap = document.getElementById('startup-name-field-wrap');
+        const founderOnlyFields = document.getElementById('founder-only-fields');
+        const emailStartupGrid = document.getElementById('email-startup-grid');
+        const startupNameInput = document.getElementById('startupName');
+        const ideaSummaryInput = document.getElementById('ideaSummary');
+
+        if (startupNameWrap) startupNameWrap.classList.toggle('hidden', !isPitcher);
+        if (founderOnlyFields) founderOnlyFields.classList.toggle('hidden', !isPitcher);
+        if (emailStartupGrid) emailStartupGrid.classList.toggle('sm:grid-cols-2', isPitcher);
+        if (startupNameInput) startupNameInput.required = isPitcher;
+        if (ideaSummaryInput) ideaSummaryInput.required = isPitcher;
+
+        if (isPitcher) {
             summaryTier.textContent = 'Founder Pitch Slot';
-            summaryPrice.textContent = '₹499';
+            summaryPrice.textContent = '₹199';
+            if (step1BtnText) step1BtnText.textContent = 'Continue to ₹199 Payment';
+            if (stepPill2) stepPill2.textContent = '2. QR / UPI Payment';
+            renderUpiPaymentDetails(199);
+            window.updatePaymentMode();
         } else {
             summaryTier.textContent = 'Workshop & Audience Pass';
-            summaryPrice.textContent = '₹199';
+            summaryPrice.textContent = 'Free';
+            if (step1BtnText) step1BtnText.textContent = 'Reserve Free Seat';
+            if (stepPill2) stepPill2.textContent = '2. Instant Free Entry';
+            if (!document.getElementById('step-payment').classList.contains('hidden')) {
+                window.backToDetailsStep();
+            }
         }
-        renderUpiPaymentDetails(amountNum);
-        window.updatePaymentMode();
+
+        const isStep1Visible = !document.getElementById('step-details').classList.contains('hidden');
+        if (isStep1Visible) {
+            document.getElementById('summary-payment-locked')?.classList.toggle('hidden', !isPitcher);
+            document.getElementById('summary-free-note')?.classList.toggle('hidden', isPitcher);
+        }
+
         updateSubmitButtonLabel();
         triggerPricePop(summaryPrice);
         triggerPricePop(summaryTier);
 
-        if (uploadedScreenshotData && uploadedScreenshotData.previewUrl && !isScanningScreenshot && (!uploadedScreenshotData.ocr || uploadedScreenshotData.ocr.expectedAmount !== amountNum)) {
+        if (isPitcher && uploadedScreenshotData && uploadedScreenshotData.previewUrl && !isScanningScreenshot && (!uploadedScreenshotData.ocr || uploadedScreenshotData.ocr.expectedAmount !== amountNum)) {
             const currentUrl = uploadedScreenshotData.previewUrl;
             const currentKb = uploadedScreenshotData.approxKb;
             isScanningScreenshot = true;
@@ -1041,23 +1124,15 @@ if (baithakForm) {
             showToast('Sheet sync error on our side — please share your Pass ID on WhatsApp.', 'info');
         }
 
-        document.getElementById('modal-pass-id').textContent = currentPassId;
-        document.getElementById('modal-startup').textContent = payload.startupName;
-        document.getElementById('modal-amount').textContent = `${payload.amount} (${payload.payMethod})`;
-        document.getElementById('modal-utr').textContent = finalStatusLabel;
-        document.getElementById('modal-details').innerHTML = hasIssue
-            ? `Shukriya, <strong>${payload.name}</strong>. Your payment issue (<strong>${issueReason}</strong>) has been logged under <strong>${currentPassId}</strong>. Our team will review and reach out.`
-            : `Shukriya, <strong>${payload.name}</strong>! Your payment screenshot for <strong>${payload.tier}</strong> has been received under <strong>${currentPassId}</strong>. Once verified, we'll send your entry QR on WhatsApp.`;
-
-        document.getElementById('confirmation-modal').classList.remove('hidden');
-        if (!hasIssue) spawnModalConfetti();
-
-        this.reset();
-        window.clearScreenshot();
-        currentPassId = null;
-        document.getElementById('hasPaymentIssue').checked = false;
-        window.toggleIssuePanel();
-        window.backToDetailsStep();
-        window.updatePricing();
+        openConfirmationAndReset({
+            passId: currentPassId,
+            startupName: payload.startupName,
+            amountLabel: `${payload.amount} (${payload.payMethod})`,
+            utrLabel: finalStatusLabel,
+            detailsHtml: hasIssue
+                ? `Shukriya, <strong>${payload.name}</strong>. Your payment issue (<strong>${issueReason}</strong>) has been logged under <strong>${currentPassId}</strong>. Our team will review and reach out.`
+                : `Shukriya, <strong>${payload.name}</strong>! Your payment screenshot for <strong>${payload.tier}</strong> has been received under <strong>${currentPassId}</strong>. Once verified, we'll send your entry QR on WhatsApp.`,
+            withConfetti: !hasIssue
+        });
     });
 }
