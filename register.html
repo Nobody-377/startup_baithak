@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register &amp; Pay — Startup Baithak</title>
+    <title>Register Free — Startup Baithak</title>
     <!-- Tailwind CSS CDN & Config -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tailwind-config.js"></script>
@@ -13,12 +13,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Client-Side QR Code Generator -->
-    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-    <!-- Client-Side OCR for Screenshot UPI & Validity Check -->
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <!-- Shared Styles & Animations -->
-    <link rel="stylesheet" href="styles.css?v=8">
+    <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body class="bg-baithak-cream text-baithak-navy font-sans antialiased selection:bg-baithak-saffron selection:text-white">
 
@@ -51,7 +47,7 @@
                 <div class="hidden md:flex items-center space-x-8 font-medium text-sm text-baithak-navy/80">
                     <a href="index.html" class="nav-link hover:text-baithak-saffron transition-colors">Home</a>
                     <a href="events.html" class="nav-link hover:text-baithak-saffron transition-colors">Events &amp; Startups</a>
-                    <a href="register.html" class="nav-link is-active text-baithak-saffron font-bold transition-colors">Register &amp; Pay</a>
+                    <a href="register.html" class="nav-link is-active text-baithak-saffron font-bold transition-colors">Register</a>
                 </div>
 
                 <div class="flex items-center gap-3">
@@ -69,47 +65,46 @@
         <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-baithak-navy/10 px-4 pt-2 pb-6 space-y-3 shadow-lg">
             <a href="index.html" class="block py-2 text-base font-semibold text-baithak-navy hover:text-baithak-saffron">Home</a>
             <a href="events.html" class="block py-2 text-base font-semibold text-baithak-navy hover:text-baithak-saffron">Events &amp; Startups</a>
-            <a href="register.html" class="block py-2 text-base font-bold text-baithak-saffron">Register &amp; Pay</a>
+            <a href="register.html" class="block py-2 text-base font-bold text-baithak-saffron">Register</a>
         </div>
     </nav>
 
-    <!-- Idea Registration & Payment Portal -->
+    <!-- Idea & Seat Registration Portal -->
     <section id="register" class="py-14 sm:py-20 bg-baithak-cream relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="reveal text-center max-w-3xl mx-auto mb-12">
                 <span class="text-baithak-saffron font-bold text-xs uppercase tracking-widest">Book Your Seat at the Baithak</span>
-                <h1 class="text-3xl sm:text-5xl font-extrabold text-baithak-navy mt-2">Register Your Startup Idea &amp; Complete Pass Payment</h1>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-baithak-navy mt-2">Register for Startup Baithak #01</h1>
                 <p class="text-gray-600 mt-3 text-sm sm:text-base">
-                    Whether you want to pitch on the hot seat or attend the workshop &amp; network with founders and investors, reserve your spot below.
+                    Both <strong>Founder Pitch Slots</strong> and <strong>Workshop &amp; Audience Passes</strong> are completely free. Choose your category below—a confirmation email with your Pass ID and full event details will be sent automatically.
                 </p>
                 <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-baithak-saffronLight border border-baithak-saffron/30 text-xs sm:text-sm font-bold text-baithak-navy">
                     <i data-lucide="shield-check" class="w-4 h-4 text-baithak-saffron shrink-0"></i>
-                    <span>Mandatory: All Founders (₹199) and Audience members (Free) must register on our website for entry.</span>
+                    <span>Mandatory: Both Founders (Free) and Audience members (Free) must register on our website for entry.</span>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left Column: 2-Step Registration & Payment Form -->
+                <!-- Left Column: Category-Specific Free Registration Form -->
                 <div style="--reveal-delay: 60ms" class="reveal lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-baithak-navy/10">
                     <form id="baithak-form" class="space-y-5">
                         <!-- Step Indicator -->
                         <div class="flex items-center gap-3 pb-3 border-b border-baithak-navy/10">
-                            <span id="step-pill-1" class="px-3 py-1 rounded-full bg-baithak-navy text-white text-xs font-extrabold">1. Your Details</span>
+                            <span id="step-pill-1" class="px-3 py-1 rounded-full bg-baithak-navy text-white text-xs font-extrabold">1. Choose Category &amp; Details</span>
                             <span class="h-px flex-1 bg-baithak-navy/15"></span>
-                            <span id="step-pill-2" class="px-3 py-1 rounded-full bg-gray-100 text-gray-500 text-xs font-extrabold">2. QR / UPI Payment</span>
+                            <span id="step-pill-2" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">2. Instant Email Pass</span>
                         </div>
 
-                        <!-- STEP 1: Details Collected BEFORE Payment -->
                         <div id="step-details" class="space-y-5">
                             <div>
-                                <label class="block text-xs font-extrabold uppercase tracking-wider text-baithak-navy mb-2.5">Select Your Baithak Pass</label>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-baithak-navy mb-2.5">Select Your Pass Category</label>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <label class="cursor-pointer">
                                         <input type="radio" name="passType" value="pitcher" class="peer sr-only" checked onchange="updatePricing()">
                                         <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-baithak-saffron peer-checked:bg-baithak-saffronLight/50 transition-all">
                                             <div class="flex justify-between items-center">
                                                 <span class="font-extrabold text-baithak-navy text-sm">Founder Pitch Slot</span>
-                                                <span class="font-extrabold text-baithak-saffron text-base">₹199</span>
+                                                <span class="font-extrabold text-baithak-saffron text-base">Free</span>
                                             </div>
                                             <p class="text-xs text-gray-600 mt-1">Showcase Pitch + Live Samadhan + Workshop + Chai</p>
                                         </div>
@@ -141,7 +136,7 @@
 
                             <div id="email-startup-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="email" class="block text-xs font-bold text-baithak-navy mb-1.5">Email Address *</label>
+                                    <label for="email" class="block text-xs font-bold text-baithak-navy mb-1.5">Email Address * <span class="text-[11px] font-medium text-gray-500">(Pass sent here)</span></label>
                                     <input type="email" id="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-baithak-cream border border-baithak-navy/15 text-sm focus:outline-none focus:border-baithak-saffron">
                                 </div>
                                 <div id="startup-name-field-wrap">
@@ -167,149 +162,15 @@
                                 </div>
                             </div>
 
-                            <button id="step1-btn" type="button" onclick="proceedToPaymentStep()" class="btn-sheen w-full py-4 rounded-2xl bg-baithak-navy hover:bg-baithak-navyLight text-white font-extrabold text-base shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                                <span id="step1-btn-text">Continue to ₹199 Payment</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4 text-baithak-saffron"></i>
-                            </button>
-                        </div>
-
-                        <!-- STEP 2: Two Payment Options + Screenshot Upload -->
-                        <div id="step-payment" class="hidden space-y-5">
-                            <div class="flex items-center justify-between bg-baithak-cream px-4 py-3 rounded-2xl border border-baithak-navy/10">
-                                <div class="text-xs">
-                                    <span class="text-gray-500 block">Paying as:</span>
-                                    <span id="step2-user-preview" class="font-bold text-baithak-navy">-</span>
-                                </div>
-                                <button type="button" onclick="backToDetailsStep()" class="text-xs font-bold text-baithak-saffron hover:underline">
-                                    Edit Details
-                                </button>
-                            </div>
-
-                            <!-- ONLY Two Payment Options -->
-                            <div>
-                                <div class="flex items-center justify-between mb-2">
-                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-baithak-navy">Choose Payment Option (0% Fee)</label>
-                                    <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">Direct UPI</span>
-                                </div>
-                                <div class="grid grid-cols-2 gap-3">
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="payMethod" value="QR Code" class="peer sr-only" checked onchange="updatePaymentMode()">
-                                        <div class="p-3.5 rounded-xl border-2 border-gray-200 peer-checked:border-baithak-navy peer-checked:bg-baithak-navy peer-checked:text-white text-center text-xs font-bold transition-all">
-                                            Scan UPI QR Code
-                                        </div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="payMethod" value="UPI ID" class="peer sr-only" onchange="updatePaymentMode()">
-                                        <div class="p-3.5 rounded-xl border-2 border-gray-200 peer-checked:border-baithak-navy peer-checked:bg-baithak-navy peer-checked:text-white text-center text-xs font-bold transition-all">
-                                            Pay via UPI ID
-                                        </div>
-                                    </label>
-                                </div>
-
-                                <div id="mode-qr-panel" class="mt-3 p-4 rounded-2xl bg-baithak-cream border border-baithak-navy/10 flex flex-col sm:flex-row items-center gap-4">
-                                    <div id="form-qr-box" class="w-36 h-36 bg-white rounded-2xl p-2 border border-baithak-navy/10 flex items-center justify-center shrink-0">
-                                        <span class="text-[10px] text-baithak-navy font-bold">Loading QR...</span>
-                                    </div>
-                                    <div class="text-center sm:text-left space-y-1.5">
-                                        <p class="text-xs font-extrabold text-baithak-navy">Pay <span id="form-qr-amount" class="text-baithak-saffron">₹199.00</span> to Rohit K</p>
-                                        <p class="text-xs text-gray-600">Scan with GPay, PhonePe, Paytm, or any UPI app.</p>
-                                        <p class="text-[11px] font-mono font-bold text-baithak-navy bg-white px-2.5 py-1 rounded-lg border border-baithak-navy/10 inline-block">
-                                            UPI ID: rdas96729@okhdfcbank
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div id="mode-upi-panel" class="hidden mt-3 p-4 rounded-2xl bg-baithak-cream border border-baithak-navy/10 space-y-2.5">
-                                    <p class="text-xs text-gray-600">
-                                        Send <strong id="form-upi-amount" class="text-baithak-navy">₹199.00</strong> to <strong class="text-baithak-navy">Rohit K</strong> using the UPI ID below:
-                                    </p>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-baithak-navy/15">
-                                        <code class="text-xs sm:text-sm font-mono font-extrabold text-baithak-saffron break-all">rdas96729@okhdfcbank</code>
-                                        <button type="button" onclick="copyUpiId(this)" class="text-xs bg-baithak-navy hover:bg-baithak-navyLight text-white px-3 py-1.5 rounded-lg font-bold transition-colors shrink-0">
-                                            Copy UPI ID
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Payment Screenshot Upload -->
-                            <div>
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <label for="paymentScreenshot" class="block text-xs font-bold text-baithak-navy">
-                                        Upload Payment Screenshot <span id="screenshot-required-star">*</span>
-                                    </label>
-                                    <span class="text-[11px] text-gray-500">JPG, PNG, or WebP</span>
-                                </div>
-
-                                <label for="paymentScreenshot" id="screenshot-dropzone" class="flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-baithak-navy/20 bg-baithak-cream hover:border-baithak-saffron hover:bg-baithak-saffronLight/30 cursor-pointer transition-all text-center">
-                                    <div class="w-10 h-10 rounded-full bg-baithak-navy/10 text-baithak-navy flex items-center justify-center">
-                                        <i data-lucide="image-plus" class="w-5 h-5 text-baithak-saffron"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-xs font-bold text-baithak-navy">Click to upload GPay / PhonePe / Paytm screenshot</p>
-                                        <p class="text-[11px] text-gray-500 mt-0.5">Saved privately for organizer verification only</p>
-                                    </div>
-                                    <input type="file" id="paymentScreenshot" accept="image/*" class="sr-only" onchange="handleScreenshotSelect(event)">
-                                </label>
-
-                                <div id="screenshot-preview-card" class="hidden mt-2 p-3 rounded-2xl bg-baithak-cream border border-baithak-navy/15 flex items-center justify-between gap-3">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <img id="screenshot-preview-img" src="" alt="Payment screenshot preview" class="w-14 h-14 object-cover rounded-xl border border-baithak-navy/10 shrink-0">
-                                        <div class="min-w-0">
-                                            <p id="screenshot-file-name" class="text-xs font-bold text-baithak-navy truncate">screenshot.jpg</p>
-                                            <p id="screenshot-file-meta" class="text-[11px] text-emerald-600 font-semibold mt-0.5">Ready to upload</p>
-                                        </div>
-                                    </div>
-                                    <button type="button" onclick="clearScreenshot()" class="text-xs font-bold text-baithak-terracotta hover:underline px-2 py-1 shrink-0">
-                                        Remove
-                                    </button>
-                                </div>
-
-                                <!-- OCR Scan & Validity Result Banner -->
-                                <div id="screenshot-ocr-banner" class="hidden mt-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold border"></div>
-                            </div>
-
-                            <!-- Payer UPI ID (Auto-filled if detected, manual required if not) & UTR -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="payerUpiId" class="block text-xs font-bold text-baithak-navy mb-1.5">
-                                        Your UPI ID <span id="payer-upi-badge" class="text-gray-400 font-medium">(Auto-detected if visible)</span> <span id="payer-upi-star" class="hidden text-baithak-terracotta">*</span>
-                                    </label>
-                                    <input type="text" id="payerUpiId" placeholder="e.g., ankit@okicici" class="w-full px-3.5 py-2.5 rounded-xl bg-baithak-cream border border-baithak-navy/15 text-sm font-mono focus:outline-none focus:border-baithak-saffron transition-colors">
-                                    <p id="payer-upi-helper" class="hidden text-[11px] font-semibold mt-1"></p>
-                                </div>
-                                <div>
-                                    <label for="upiUtr" class="block text-xs font-bold text-baithak-navy mb-1.5">UTR / Ref No. <span id="utr-badge" class="text-gray-400 font-medium">(Auto / Optional)</span></label>
-                                    <input type="text" id="upiUtr" maxlength="24" placeholder="12-digit UTR (if visible)" class="w-full px-3.5 py-2.5 rounded-xl bg-baithak-cream border border-baithak-navy/15 text-sm font-mono focus:outline-none focus:border-baithak-saffron">
-                                </div>
-                            </div>
-
-                            <!-- Issue Reporting Toggle -->
-                            <div class="p-3.5 rounded-2xl bg-baithak-saffronLight/50 border border-baithak-saffron/25 space-y-3">
-                                <label class="flex items-center gap-2.5 cursor-pointer text-xs font-bold text-baithak-navy">
-                                    <input type="checkbox" id="hasPaymentIssue" class="w-4 h-4 accent-baithak-saffron rounded" onchange="toggleIssuePanel()">
-                                    <span>Having a payment issue? (Amount debited, UTR missing, or UPI failed)</span>
-                                </label>
-                                <div id="issue-fields" class="hidden space-y-2.5 pt-1">
-                                    <select id="issueReason" class="w-full px-3 py-2 rounded-xl bg-white border border-baithak-navy/15 text-xs font-semibold focus:outline-none focus:border-baithak-saffron">
-                                        <option value="Amount debited but UTR not generated">Amount debited but UTR not generated</option>
-                                        <option value="UPI app / bank server failed">UPI app / bank server failed</option>
-                                        <option value="QR code did not scan">QR code did not scan</option>
-                                        <option value="Other payment issue">Other payment issue</option>
-                                    </select>
-                                    <input type="text" id="issueNote" placeholder="Optional note (e.g., bank name or time of payment)..." class="w-full px-3 py-2 rounded-xl bg-white border border-baithak-navy/15 text-xs focus:outline-none focus:border-baithak-saffron">
-                                </div>
-                            </div>
-
-                            <button id="final-submit-btn" type="submit" class="btn-sheen w-full py-4 rounded-2xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-extrabold text-base shadow-lg shadow-baithak-saffron/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                                <i data-lucide="check-circle" class="w-4 h-4"></i>
-                                <span id="submit-btn-text">Submit ₹199 Payment &amp; Lock Pitch Slot</span>
+                            <button id="step1-btn" type="submit" class="btn-sheen w-full py-4 rounded-2xl bg-baithak-saffron hover:bg-baithak-terracotta text-white font-extrabold text-base shadow-lg shadow-baithak-saffron/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <span id="step1-btn-text">Submit Founder Application (Free)</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
                         </div>
                     </form>
                 </div>
 
-                <!-- Right Column: Live Order Summary & UPI Quick Pay Card -->
+                <!-- Right Column: Live Pass Summary Card -->
                 <div style="--reveal-delay: 160ms" class="reveal lg:col-span-5 space-y-6">
                     <div class="group bg-baithak-navyDark text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 transition-all duration-300 hover:shadow-2xl hover:border-baithak-saffron/40">
                         <h3 class="text-lg font-extrabold flex items-center gap-2">
@@ -318,76 +179,44 @@
                         </h3>
 
                         <div class="mt-6 space-y-3 text-sm border-b border-white/15 pb-5">
-                            <div class="flex justify-between">
+                            <div class="flex justify-between gap-3">
                                 <span class="text-white/70">Event</span>
-                                <span class="font-bold">Startup Baithak #01</span>
+                                <span class="font-bold text-right">Startup Baithak #01</span>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-white/70">Selected Tier</span>
-                                <span id="summary-tier" class="font-bold text-baithak-saffron inline-block">Founder Pitch Slot</span>
+                            <div class="flex justify-between gap-3">
+                                <span class="text-white/70">Date &amp; Time</span>
+                                <span class="font-bold text-right">26 Dec 2026 • 11 AM – 5 PM</span>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-white/70">Workshop Access</span>
+                            <div class="flex justify-between gap-3">
+                                <span class="text-white/70">Venue</span>
+                                <span class="font-bold text-right">Quad AI School of Technology</span>
+                            </div>
+                            <div class="flex justify-between gap-3">
+                                <span class="text-white/70">Selected Category</span>
+                                <span id="summary-tier" class="font-bold text-baithak-saffron text-right inline-block">Founder Pitch Slot</span>
+                            </div>
+                            <div class="flex justify-between gap-3">
+                                <span class="text-white/70">Workshop &amp; Chai</span>
                                 <span class="font-bold text-emerald-400 inline-flex items-center gap-1.5">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                    Included
+                                    Included (Complimentary)
                                 </span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-white/70">Chai &amp; Snacks</span>
-                                <span class="font-bold">Complimentary</span>
                             </div>
                         </div>
 
                         <div class="mt-5 flex justify-between items-center">
                             <span class="text-base font-bold">Total Payable</span>
-                            <span id="summary-price" class="text-3xl font-extrabold text-baithak-saffron inline-block">₹199</span>
+                            <span id="summary-price" class="text-3xl font-extrabold text-emerald-400 inline-block">Free</span>
                         </div>
 
-                        <div id="summary-free-note" class="hidden mt-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-center space-y-2">
-                            <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center mx-auto">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                            </div>
-                            <p class="text-xs font-bold text-white">100% Free Audience Entry (Registration Mandatory)</p>
-                            <p class="text-[11px] text-white/75">Website registration is required for all attendees. No UPI transfer or screenshot needed — fill Step 1 and click Reserve Free Seat to get your Pass ID.</p>
-                        </div>
-
-                        <div id="summary-payment-locked" class="mt-6 p-4 rounded-2xl bg-white/10 border border-white/15 text-center space-y-2">
+                        <div id="summary-free-note" class="mt-6 p-4 rounded-2xl bg-white/10 border border-white/15 text-center space-y-2">
                             <div class="w-9 h-9 rounded-full bg-baithak-saffron/20 text-baithak-saffron flex items-center justify-center mx-auto">
-                                <i data-lucide="lock" class="w-4 h-4"></i>
+                                <i data-lucide="mail-check" class="w-4 h-4"></i>
                             </div>
-                            <p class="text-xs font-bold text-white">QR &amp; UPI ID Locked</p>
-                            <p class="text-[11px] text-white/70">Fill in your Name, Mobile No. &amp; Email in Step 1 and click Continue to unlock QR / UPI payment.</p>
-                        </div>
-
-                        <div id="summary-payment-unlocked" class="hidden mt-6 p-4 rounded-2xl bg-white/10 border border-white/15 space-y-3">
-                            <div class="flex items-center justify-between gap-3">
-                                <div>
-                                    <p class="text-xs font-bold text-white">Pay to: Rohit K</p>
-                                    <p class="text-[11px] text-white/70 mt-0.5">Scan QR or use UPI ID below</p>
-                                </div>
-                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase">0% Fee</span>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row items-center gap-3.5 bg-baithak-navyDark/80 p-3.5 rounded-2xl border border-white/10 overflow-hidden">
-                                <div id="upi-qr-box" class="w-24 h-24 bg-white rounded-xl p-1.5 flex items-center justify-center shrink-0">
-                                    <span class="text-[10px] text-baithak-navy font-bold text-center">QR Loading...</span>
-                                </div>
-                                <div class="w-full flex-1 min-w-0 space-y-2 text-center sm:text-left">
-                                    <div>
-                                        <div class="flex items-center justify-between gap-2">
-                                            <span class="text-[10px] uppercase tracking-wider text-white/50">Official UPI ID</span>
-                                            <button id="copy-upi-btn" type="button" onclick="copyUpiId(this)" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-md font-semibold transition-all duration-200 active:scale-95 shrink-0">
-                                                Copy
-                                            </button>
-                                        </div>
-                                        <div class="mt-1.5 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/10">
-                                            <code id="upi-id-text" class="block text-[11px] font-mono text-baithak-saffron font-bold break-all">rdas96729@okhdfcbank</code>
-                                        </div>
-                                    </div>
-                                    <p id="summary-qr-amount-note" class="text-[11px] text-white/75">Amount: <strong class="text-white">₹199.00</strong> • Any UPI App</p>
-                                </div>
-                            </div>
+                            <p id="summary-note-title" class="text-xs font-bold text-white">Free Founder Application + Confirmation Email</p>
+                            <p id="summary-note-body" class="text-[11px] text-white/75 leading-relaxed">
+                                Submit your startup details to enter Selection → Interview → Pre-round → Final Panchayat. We'll email your Pass ID and event details immediately.
+                            </p>
                         </div>
                     </div>
 
@@ -486,9 +315,10 @@
             </p>
             <div class="mt-5 p-4 rounded-2xl bg-baithak-cream border border-dashed border-baithak-navy/25 text-left text-xs space-y-1.5">
                 <div class="flex justify-between"><span class="text-gray-500">Pass ID:</span><span id="modal-pass-id" class="font-mono font-bold text-baithak-navy">#SB-2026-884</span></div>
-                <div class="flex justify-between"><span class="text-gray-500">Startup:</span><span id="modal-startup" class="font-bold text-baithak-navy">-</span></div>
-                <div class="flex justify-between"><span class="text-gray-500">Payment:</span><span id="modal-amount" class="font-bold text-emerald-600">₹199</span></div>
-                <div class="flex justify-between"><span class="text-gray-500">Ref / Status:</span><span id="modal-utr" class="font-mono font-bold text-baithak-navy">-</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Category:</span><span id="modal-tier" class="font-bold text-baithak-saffron">-</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Startup / Pass:</span><span id="modal-startup" class="font-bold text-baithak-navy">-</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Fee:</span><span id="modal-amount" class="font-bold text-emerald-600">Free (₹0)</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Status:</span><span id="modal-utr" class="font-mono font-bold text-baithak-navy">-</span></div>
             </div>
             <button onclick="closeModal()" class="mt-6 w-full py-3.5 rounded-2xl bg-baithak-navy hover:bg-baithak-navyLight text-white font-bold text-sm transition-colors">
                 Done &amp; Back to Page
@@ -532,6 +362,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=8"></script>
+    <script src="app.js?v=9"></script>
 </body>
 </html>
