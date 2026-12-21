@@ -151,15 +151,19 @@ function sendConfirmationEmail_(data) {
     '<div style="font-family:Arial,Helvetica,sans-serif;background:#FDFBF7;padding:24px;color:#0B1D3A;">' +
     '<div style="max-width:580px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;">' +
     '<div style="background:#081730;padding:24px 28px;color:#FFFFFF;">' +
-    '<div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#FF7722;">Startup Baithak • Edition #01</div>' +
-    '<h2 style="margin:6px 0 0;font-size:22px;line-height:1.25;">Registration Confirmed!</h2>' +
-    '</div>' +
+    '<table style="width:100%;border-collapse:collapse;"><tr>' +
+    '<td><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#FF7722;">Startup Baithak • Edition #01</div>' +
+    '<h2 style="margin:6px 0 0;font-size:22px;line-height:1.25;color:#FFFFFF;">Official Entry Pass</h2></td>' +
+    '<td style="text-align:right;vertical-align:top;"><span style="display:inline-block;background:#FF7722;color:#FFFFFF;font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;">ADMIT ONE • FREE</span></td>' +
+    '</tr></table></div>' +
     '<div style="padding:26px 28px;">' +
     '<p style="margin:0 0 14px;font-size:14px;line-height:1.6;">Namaste <strong>' + escapeHtml_(name) + '</strong>,</p>' +
-    '<p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#334155;">Your free registration for <strong>Startup Baithak — Edition #01</strong> has been received and confirmed under the category below.</p>' +
-    '<div style="background:#FDFBF7;border:1px dashed #CBD5E1;border-radius:14px;padding:16px 18px;">' +
-    '<table style="width:100%;border-collapse:collapse;">' +
-    '<tr><td style="padding:6px 0;color:#64748b;font-size:13px;">Pass ID</td><td style="padding:6px 0;color:#0B1D3A;font-family:monospace;font-weight:800;font-size:14px;text-align:right;">' + escapeHtml_(passId) + '</td></tr>' +
+    '<p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#334155;">Your free registration for <strong>Startup Baithak — Edition #01</strong> is confirmed. Present this Entry Pass email at the venue gate.</p>' +
+    '<div style="background:#FDFBF7;border:2px dashed #CBD5E1;border-radius:16px;padding:18px 20px;">' +
+    '<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#64748b;margin-bottom:4px;">Entry Pass ID</div>' +
+    '<div style="font-family:monospace;font-size:24px;font-weight:800;color:#081730;letter-spacing:0.04em;margin-bottom:12px;">' + escapeHtml_(passId) + '</div>' +
+    '<table style="width:100%;border-collapse:collapse;border-top:1px solid #E2E8F0;padding-top:8px;">' +
+    '<tr><td style="padding:6px 0;color:#64748b;font-size:13px;">Pass Holder</td><td style="padding:6px 0;color:#0B1D3A;font-weight:700;font-size:13px;text-align:right;">' + escapeHtml_(name) + '</td></tr>' +
     '<tr><td style="padding:6px 0;color:#64748b;font-size:13px;">Category</td><td style="padding:6px 0;color:#FF7722;font-weight:800;font-size:13px;text-align:right;">' + escapeHtml_(tier) + ' (Free)</td></tr>' +
     '<tr><td style="padding:6px 0;color:#64748b;font-size:13px;">Phone</td><td style="padding:6px 0;color:#0B1D3A;font-weight:700;font-size:13px;text-align:right;">' + escapeHtml_(phone) + '</td></tr>' +
     founderRowsHtml +
@@ -246,7 +250,8 @@ function doPost(e) {
 
     let emailStatusNote = '';
     let emailSent = false;
-    if (data.sendEmail === true && data.tier !== 'Guest Panelist / Investor') {
+    const isConfirmedReg = data.sendEmail === true || String(data.status || '').indexOf('Confirmed') === 0;
+    if (isConfirmedReg && data.tier !== 'Guest Panelist / Investor') {
       try {
         const mailRes = sendConfirmationEmail_(data);
         emailSent = Boolean(mailRes.sent);
@@ -317,6 +322,89 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Adds a custom menu inside Google Sheets for one-click authorization & resending passes
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('Startup Baithak')
+    .addItem('Authorize Email Permissions', 'authorizePermissions')
+    .addItem('Send Pass Emails to Pending Rows', 'sendMissingPassEmails')
+    .addToUi();
+}
+
+// Sends pass emails to any confirmed registrants in the sheet who have not received one yet
+function sendMissingPassEmails() {
+  const sheet = getOrCreateSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) {
+    Logger.log('No registration rows found.');
+    return { sentCount: 0, skippedCount: 0 };
+  }
+
+  const rows = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+  let sentCount = 0;
+  let skippedCount = 0;
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const passId = String(row[1] || '').trim();
+    const name = String(row[2] || '').trim();
+    const email = String(row[3] || '').trim();
+    const phone = String(row[4] || '').trim();
+    const startupName = String(row[5] || '').trim();
+    const stage = String(row[6] || '').trim();
+    const ideaSummary = String(row[7] || '').trim();
+    const tier = String(row[8] || '').trim();
+    const status = String(row[14] || '').trim();
+    const issueNotes = String(row[15] || '').trim();
+
+    if (!email || email.indexOf('@') === -1) {
+      skippedCount++;
+      continue;
+    }
+    if (tier === 'Guest Panelist / Investor' || status.indexOf('Initiated') === 0 || status.indexOf('Investor') !== -1) {
+      skippedCount++;
+      continue;
+    }
+    if (issueNotes.indexOf('Confirmation Email Sent') !== -1) {
+      skippedCount++;
+      continue;
+    }
+
+    try {
+      const res = sendConfirmationEmail_({
+        passId: passId || ('#SB-ROW-' + (i + 2)),
+        name: name,
+        email: email,
+        phone: phone,
+        startupName: startupName,
+        stage: stage,
+        ideaSummary: ideaSummary,
+        tier: tier || 'Workshop & Audience Pass'
+      });
+
+      const cleanedParts = issueNotes
+        .split('|')
+        .map(function (s) { return s.trim(); })
+        .filter(function (s) {
+          return s && s.indexOf('Email error:') !== 0 && s.indexOf('Email skipped:') !== 0;
+        });
+      cleanedParts.push(res.sent ? 'Confirmation Email Sent' : ('Email skipped: ' + res.reason));
+      sheet.getRange(i + 2, 16).setValue(cleanedParts.join(' | '));
+      if (res.sent) sentCount++;
+    } catch (err) {
+      sheet.getRange(i + 2, 16).setValue('Email error: ' + String(err && err.message ? err.message : err));
+      throw err;
+    }
+  }
+
+  const summary = 'Sent ' + sentCount + ' pass email(s). Skipped ' + skippedCount + ' row(s).';
+  Logger.log(summary);
+  try {
+    SpreadsheetApp.getUi().alert(summary);
+  } catch (_) {}
+  return { sentCount: sentCount, skippedCount: skippedCount };
 }
 
 // Public GET intentionally exposes ZERO sheet or screenshot data
