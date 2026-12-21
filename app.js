@@ -615,7 +615,7 @@ if (baithakForm) {
             const qr = qrcode(0, 'M');
             qr.addData(upiUrl);
             qr.make();
-            container.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+            container.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
             const svg = container.querySelector('svg');
             if (svg) svg.classList.add('w-full', 'h-full');
         } else {
@@ -645,16 +645,34 @@ if (baithakForm) {
         try {
             const res = await fetch(SHEET_WEBHOOK_URL, {
                 method: 'POST',
+                redirect: 'follow',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
             });
-            const json = await res.json().catch(() => ({ ok: res.ok }));
-            if (!res.ok || json.ok === false) {
-                return { ok: false, reason: json.error || `HTTP ${res.status}` };
+            const rawText = await res.text();
+            let json = null;
+            try {
+                json = JSON.parse(rawText);
+            } catch (_) {
+                return { ok: false, reason: 'Apps Script returned non-JSON (check Execute as: Me & Who has access: Anyone)' };
+            }
+            if (!res.ok || !json || json.ok === false) {
+                return { ok: false, reason: (json && json.error) || `HTTP ${res.status}` };
             }
             return { ok: true };
         } catch (err) {
-            return { ok: false, reason: err && err.message ? err.message : 'Network error' };
+            // In-app browsers (WhatsApp/Instagram/Safari) can block reading 302 redirects under CORS; retry no-cors so POST still reaches doPost
+            try {
+                await fetch(SHEET_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                return { ok: true, opaque: true };
+            } catch (fallbackErr) {
+                return { ok: false, reason: err && err.message ? err.message : 'Network error' };
+            }
         }
     }
 

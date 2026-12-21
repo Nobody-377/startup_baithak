@@ -21,6 +21,9 @@ const HEADERS = [
 
 function getOrCreateSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    throw new Error('No active spreadsheet bound. Open Extensions -> Apps Script from inside your Google Sheet.');
+  }
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
@@ -71,14 +74,21 @@ function doPost(e) {
     const sheet = getOrCreateSheet_();
 
     let screenshotUrl = '';
+    let driveNote = '';
     if (data.screenshotBase64) {
-      screenshotUrl = savePrivateScreenshot_(
-        data.screenshotBase64,
-        data.screenshotMimeType,
-        data.passId,
-        data.name
-      );
+      try {
+        screenshotUrl = savePrivateScreenshot_(
+          data.screenshotBase64,
+          data.screenshotMimeType,
+          data.passId,
+          data.name
+        );
+      } catch (driveErr) {
+        driveNote = 'Drive upload skipped: ' + String(driveErr && driveErr.message ? driveErr.message : driveErr);
+      }
     }
+
+    const combinedIssue = [data.issueDetails || '', driveNote].filter(Boolean).join(' | ');
 
     const rowValues = [
       data.timestamp || new Date().toISOString(),
@@ -96,7 +106,7 @@ function doPost(e) {
       data.utr || '',
       screenshotUrl,
       data.status || 'Initiated - Awaiting Payment',
-      data.issueDetails || ''
+      combinedIssue
     ];
 
     // Update existing row by Pass ID (Column B) if already created in Step 1
