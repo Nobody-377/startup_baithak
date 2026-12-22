@@ -106,7 +106,8 @@ function sendConfirmationEmail_(data) {
     'Event     : Startup Baithak #01 — Showcase, Samadhan & Growth Workshop\n' +
     'Date      : Saturday, 26 December 2026\n' +
     'Timing    : 11:00 AM - 5:00 PM IST (Please arrive 15-20 mins early for check-in)\n' +
-    'Venue     : Quad AI School of Technology, Patna\n' +
+    'Venue     : Quad AI School of Technology, Gigaspace, Road No. 19, Rajeev Nagar, Digha Ghat, Patna, Bihar 800024\n' +
+    'Maps Link : https://maps.app.goo.gl/ENPH5wFz1QtTFyGYA\n' +
     'Food/Chai : Complimentary Chai & Snacks included\n\n' +
     categoryNextStepsPlain +
     '\n--- IMPORTANT ENTRY GUIDELINES ---\n' +
@@ -173,14 +174,15 @@ function sendConfirmationEmail_(data) {
     '<table style="width:100%;border-collapse:collapse;font-size:13px;">' +
     '<tr><td style="padding:5px 0;color:#64748b;">Date</td><td style="padding:5px 0;font-weight:700;text-align:right;">Saturday, 26 December 2026</td></tr>' +
     '<tr><td style="padding:5px 0;color:#64748b;">Timing</td><td style="padding:5px 0;font-weight:700;text-align:right;">11:00 AM – 5:00 PM IST</td></tr>' +
-    '<tr><td style="padding:5px 0;color:#64748b;">Venue</td><td style="padding:5px 0;font-weight:700;text-align:right;">Quad AI School of Technology, Patna</td></tr>' +
+    '<tr><td style="padding:5px 0;color:#64748b;vertical-align:top;">Venue</td><td style="padding:5px 0;font-weight:700;text-align:right;">Quad AI School of Technology<br><span style="font-weight:400;font-size:12px;color:#475569;">Gigaspace, Road No. 19, Rajeev Nagar, Digha Ghat, Patna 800024</span><br><a href="https://maps.app.goo.gl/ENPH5wFz1QtTFyGYA" style="color:#FF7722;font-size:12px;font-weight:700;text-decoration:none;">Open in Google Maps &rarr;</a></td></tr>' +
     '<tr><td style="padding:5px 0;color:#64748b;">Check-in Note</td><td style="padding:5px 0;font-weight:700;text-align:right;">Arrive 15–20 mins early with valid Photo ID</td></tr>' +
     '</table></div>' +
     categoryNextStepsHtml +
     '<p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#475569;">Please show this confirmation email (Pass ID: <strong>' + escapeHtml_(passId) + '</strong>) at check-in—website registration is mandatory for entry.</p>' +
     '<div style="margin-top:18px;">' +
-    '<a href="https://chat.whatsapp.com/Kva7794Ga2hEe2kpm3VYZ0?s=cl&p=a&iam=2" style="display:inline-block;background:#25D366;color:#081730;font-weight:700;font-size:12px;padding:10px 16px;border-radius:10px;text-decoration:none;margin-right:8px;">Join WhatsApp Community</a>' +
-    '<a href="https://youtube.com/@startupbaithak?si=bQiMPuxjexK10aOs" style="display:inline-block;background:#081730;color:#FFFFFF;font-weight:700;font-size:12px;padding:10px 16px;border-radius:10px;text-decoration:none;">Watch on YouTube</a>' +
+    '<a href="https://maps.app.goo.gl/ENPH5wFz1QtTFyGYA" style="display:inline-block;background:#FF7722;color:#FFFFFF;font-weight:700;font-size:12px;padding:10px 16px;border-radius:10px;text-decoration:none;margin-right:8px;margin-bottom:8px;">Venue on Google Maps</a>' +
+    '<a href="https://chat.whatsapp.com/Kva7794Ga2hEe2kpm3VYZ0?s=cl&p=a&iam=2" style="display:inline-block;background:#25D366;color:#081730;font-weight:700;font-size:12px;padding:10px 16px;border-radius:10px;text-decoration:none;margin-right:8px;margin-bottom:8px;">Join WhatsApp Community</a>' +
+    '<a href="https://youtube.com/@startupbaithak?si=bQiMPuxjexK10aOs" style="display:inline-block;background:#081730;color:#FFFFFF;font-weight:700;font-size:12px;padding:10px 16px;border-radius:10px;text-decoration:none;margin-bottom:8px;">Watch on YouTube</a>' +
     '</div>' +
     '<p style="margin:18px 0 0;font-size:11px;color:#94A3B8;">Questions? Contact <a href="mailto:hello@startupbaithak.in" style="color:#FF7722;">hello@startupbaithak.in</a></p>' +
     '</div></div></div>';
